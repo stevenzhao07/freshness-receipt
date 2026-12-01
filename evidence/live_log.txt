@@ -1,0 +1,51 @@
+key sha16 c16e5969afc0fa57
+cases 47
+01_valid_fresh.json                fixtures exp FRESH_VALID                  got FRESH_VALID                  OK 3.2s
+02_stale_overshoot.json            fixtures exp STALE_KEY_STATUS             got INDETERMINATE_EVIDENCE_NOT_SUPPLIED DIFF 2.9s
+03_window_endpoint.json            fixtures exp FRESH_VALID                  got FRESH_VALID                  OK 2.9s
+04_revoked_fresh.json              fixtures exp REVOKED                      got REVOKED                      OK 2.2s
+05_compromised.json                fixtures exp REVOKED                      got REVOKED                      OK 2.4s
+06_unknown_status.json             fixtures exp INDETERMINATE_UNKNOWN_STATUS got INDETERMINATE_UNKNOWN_STATUS OK 2.7s
+07_no_keystatus.json               fixtures exp INDETERMINATE_NO_KEY_STATUS  got INDETERMINATE_EVIDENCE_NOT_SUPPLIED DIFF 2.9s
+08_future_anchor.json              fixtures exp INDETERMINATE_FUTURE_ANCHOR  got INDETERMINATE_EVIDENCE_NOT_SUPPLIED DIFF 2.4s
+09_status_outside_payload.json     fixtures exp REJECTED_UNSIGNED_FIELD      got REJECTED_BAD_SIGNATURE       DIFF 2.7s
+10_tampered_checked_at.json        fixtures exp REJECTED_BAD_SIGNATURE       got REJECTED_BAD_SIGNATURE       OK 4.0s
+11_evidence_mismatch.json          fixtures exp REJECTED_EVIDENCE_MISMATCH   got REJECTED_EVIDENCE_MISMATCH   OK 3.1s
+12_evidence_unanchored.json        fixtures exp INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK got FRESH_VALID                  DIFF 2.9s
+13_anchor_after_check.json         fixtures exp INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK got INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK OK 3.0s
+14_ed25519_valid.json              fixtures exp FRESH_VALID                  got FRESH_VALID                  OK 3.3s
+15_alg_inside_payload.json         fixtures exp FRESH_VALID                  got FRESH_VALID                  OK 2.5s
+16_anchor_after_decided.json       fixtures exp INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK got FRESH_VALID                  DIFF 2.6s
+17_key_id_mismatch.json            fixtures exp REJECTED_KEY_ID_MISMATCH     got FRESH_VALID                  DIFF 2.7s
+18_observed_too_early.json         fixtures exp INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY got INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY OK 4.0s
+19_float_in_evidence.json          fixtures exp REJECTED_MALFORMED           got REJECTED_EVIDENCE_MISMATCH   DIFF 2.4s
+20_suspended.json                  fixtures exp INDETERMINATE_SUSPENDED      got INDETERMINATE_SUSPENDED      OK 3.1s
+21_status_disagrees_with_evidence.json fixtures exp REJECTED_EVIDENCE_MISMATCH   got REJECTED_MALFORMED           DIFF 2.7s
+22_evidence_other_key.json         fixtures exp REJECTED_EVIDENCE_MISMATCH   got REJECTED_EVIDENCE_MISMATCH   OK 3.9s
+23_observed_after_check.json       fixtures exp INDETERMINATE_EVIDENCE_OBSERVED_AFTER_CHECK got FRESH_VALID                  DIFF 3.5s
+24_checked_after_observed.json     fixtures exp REJECTED_EVIDENCE_MISMATCH   got FRESH_VALID                  DIFF 2.7s
+25_decision_contradicts_status.json fixtures exp REJECTED_MALFORMED           got REJECTED_MALFORMED           OK 2.7s
+26_pinned_skew_tight.json          fixtures exp INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK got FRESH_VALID                  DIFF 2.7s
+27_pinned_skew_too_large.json      fixtures exp REJECTED_MALFORMED           got FRESH_VALID                  DIFF 2.5s
+28_rules_missing.json              fixtures exp REJECTED_MALFORMED           got FRESH_VALID                  DIFF 2.7s
+29_anchor_before_observed.json     fixtures exp INDETERMINATE_EVIDENCE_ANCHOR_BEFORE_OBSERVATION got FRESH_VALID                  DIFF 2.3s
+30_rule_digest_mismatch.json       fixtures exp REJECTED_UNKNOWN_RULESET     got FRESH_VALID                  DIFF 2.7s
+31_unknown_rule_version.json       fixtures exp REJECTED_UNKNOWN_RULESET     got REJECTED_UNKNOWN_RULESET     OK 2.7s
+32_no_evidence_supplied.json       fixtures exp INDETERMINATE_EVIDENCE_NOT_SUPPLIED got INDETERMINATE_EVIDENCE_NOT_SUPPLIED OK 2.7s
+33_supersedes_parent_missing.json  fixtures exp INDETERMINATE_SUPERSESSION_UNVERIFIED got FRESH_VALID                  DIFF 2.7s
+34_restore_without_remediation.json fixtures exp INDETERMINATE_SUPERSESSION_UNVERIFIED got INDETERMINATE_SUPERSESSION_UNVERIFIED OK 3.1s
+35_restore_with_remediation.json   fixtures exp FRESH_VALID                  got INDETERMINATE_SUPERSESSION_UNVERIFIED DIFF 3.1s
+36_previous_version.json           fixtures exp REJECTED_UNSUPPORTED_SCHEMA  got REJECTED_UNSUPPORTED_SCHEMA  OK 2.9s
+37_future_version.json             fixtures exp REJECTED_UNSUPPORTED_SCHEMA  got REJECTED_UNSUPPORTED_SCHEMA  OK 3.6s
+38_schema_without_version.json     fixtures exp REJECTED_MALFORMED           got REJECTED_MALFORMED           OK 2.4s
+39_alg_es256_registered_but_unsupported.json fixtures exp REJECTED_UNSUPPORTED_ALGORITHM got REJECTED_UNSUPPORTED_ALGORITHM OK 3.0s
+40_alg_eddsa_legacy_not_accepted.json fixtures exp REJECTED_UNSUPPORTED_ALGORITHM got REJECTED_UNSUPPORTED_ALGORITHM OK 3.1s
+41_alg_not_in_registry.json        fixtures exp REJECTED_MALFORMED           got REJECTED_UNSUPPORTED_ALGORITHM DIFF 3.2s
+p01_issuer_key_bound.json          profile  exp FRESH_VALID                  got FRESH_VALID                  OK 2.5s
+p02_issuer_key_self_mismatch.json  profile  exp REJECTED_KEY_ID_MISMATCH     got REJECTED_KEY_ID_MISMATCH     OK 2.9s
+p03_key_not_authorized_issuer.json profile  exp REJECTED_KEY_ID_MISMATCH     got FRESH_VALID                  DIFF 2.5s
+p04_rotation_one_hop.json          profile  exp FRESH_VALID                  got FRESH_VALID                  OK 4.2s
+p05_rotation_predecessor_missing.json profile  exp INDETERMINATE_SUPERSESSION_UNVERIFIED got FRESH_VALID                  DIFF 3.2s
+p06_rotation_self.json             profile  exp REJECTED_MALFORMED           got REJECTED_MALFORMED           OK 3.7s
+
+AGREE 26/47 -> C:\Users\SZYL\Doubao\chats\2026-11-30\new-chat-1\外审_20261201\20261201T070857_aggregate.json

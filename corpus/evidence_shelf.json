@@ -1,0 +1,31 @@
+{
+  "what": "When each piece of evidence was produced, and how long this repository is willing to keep quoting it. Evidence ages: a record that is never dated can be quoted forever, which is the same as never checking it.",
+  "shelf_days": 120,
+  "rules": [
+    "every file under evidence/ appears exactly once, and no row names a file that is not there",
+    "produced must be a real date, not in the future",
+    "no file may be older than shelf_days; when it is, re-run the tool that made it and freeze a new record",
+    "where the file name or the file body carries its own date, that date must agree with the row",
+    "shelf_days must be between 30 and 365: a shelf long enough to never expire is not a shelf"
+  ],
+  "files": [
+    {"file": "_dryrun_rows.json", "produced": "2026-12-01", "what": "dry-run rows behind the v5 corpus"},
+    {"file": "_node_fixtures.json", "produced": "2026-12-01", "what": "node fixtures behind the v6 corpus"},
+    {"file": "_node_profile.json", "produced": "2026-12-01", "what": "node profile summary"},
+    {"file": "20261201T070857_aggregate.json", "produced": "2026-12-01", "what": "external model A counted over 47 cases"},
+    {"file": "20261201T071720_qwen_aggregate.json", "produced": "2026-12-01", "what": "external model B counted over 47 cases"},
+    {"file": "abstention_counts_20261201.json", "produced": "2026-12-01", "what": "abstention counts"},
+    {"file": "citation_rescan_20261202.json", "produced": "2026-12-02", "what": "23 citations re-fetched and compared"},
+    {"file": "claimcheck_20261201.json", "produced": "2026-12-01", "what": "claim pointer self-check"},
+    {"file": "cross_os_selfcheck_20261201.json", "produced": "2026-12-01", "what": "first cross-OS run"},
+    {"file": "cross_os_selfcheck_20261202.json", "produced": "2026-12-02", "what": "second cross-OS run"},
+    {"file": "gate11_false_accept_results.json", "produced": "2026-12-01", "what": "gate 11 negative-control package"},
+    {"file": "linkcheck_20261201.json", "produced": "2026-12-01", "what": "first link check"},
+    {"file": "linkcheck_20261202.json", "produced": "2026-12-02", "what": "second link check"},
+    {"file": "live_log.txt", "produced": "2026-12-01", "what": "raw stdout of model A, kept unedited"},
+    {"file": "live_qwen.txt", "produced": "2026-12-01", "what": "raw stdout of model B, kept unedited"},
+    {"file": "node_verdicts.json", "produced": "2026-12-01", "what": "16 node verdicts used by run_traps --verdicts"},
+    {"file": "pinned_cross_os_20261202.json", "produced": "2026-12-02", "what": "four-face pins and the two runs"},
+    {"file": "repo_selfcheck_20261201.json", "produced": "2026-12-01", "what": "repository self-check"}
+  ]
+}

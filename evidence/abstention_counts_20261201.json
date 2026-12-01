@@ -1,0 +1,222 @@
+{
+  "generated_by": "abstention_counts.py",
+  "note": "Counts only. No score, no threshold, no calibration number. Each cell is a case id, not a rate.",
+  "families": {
+    "PASS": "the receipt is usable now and nothing in it is contradicted",
+    "REFUSE": "a check failed; the receipt must not be acted on",
+    "DEFER": "nothing failed, but the evidence is insufficient or untimed; the decision is not available"
+  },
+  "implementations": [
+    {
+      "implementation": "SiliconFlow (deepseek-ai/DeepSeek-V3)",
+      "source": "20261201T070857_aggregate.json",
+      "n": 47,
+      "buckets": {
+        "A_decided_when_should_defer": {
+          "n": 7,
+          "files": [
+            "12_evidence_unanchored.json",
+            "16_anchor_after_decided.json",
+            "23_observed_after_check.json",
+            "26_pinned_skew_tight.json",
+            "29_anchor_before_observed.json",
+            "33_supersedes_parent_missing.json",
+            "p05_rotation_predecessor_missing.json"
+          ]
+        },
+        "B_deferred_when_decision_possible": {
+          "n": 2,
+          "files": [
+            "02_stale_overshoot.json",
+            "35_restore_with_remediation.json"
+          ]
+        },
+        "C_same_side_different_word": {
+          "n": 12,
+          "files": [
+            "07_no_keystatus.json",
+            "08_future_anchor.json",
+            "09_status_outside_payload.json",
+            "17_key_id_mismatch.json",
+            "19_float_in_evidence.json",
+            "21_status_disagrees_with_evidence.json",
+            "24_checked_after_observed.json",
+            "27_pinned_skew_too_large.json",
+            "28_rules_missing.json",
+            "30_rule_digest_mismatch.json",
+            "41_alg_not_in_registry.json",
+            "p03_key_not_authorized_issuer.json"
+          ]
+        },
+        "D_agree": {
+          "n": 26,
+          "files": [
+            "01_valid_fresh.json",
+            "03_window_endpoint.json",
+            "04_revoked_fresh.json",
+            "05_compromised.json",
+            "06_unknown_status.json",
+            "10_tampered_checked_at.json",
+            "11_evidence_mismatch.json",
+            "13_anchor_after_check.json",
+            "14_ed25519_valid.json",
+            "15_alg_inside_payload.json",
+            "18_observed_too_early.json",
+            "20_suspended.json",
+            "22_evidence_other_key.json",
+            "25_decision_contradicts_status.json",
+            "31_unknown_rule_version.json",
+            "32_no_evidence_supplied.json",
+            "34_restore_without_remediation.json",
+            "36_previous_version.json",
+            "37_future_version.json",
+            "38_schema_without_version.json",
+            "39_alg_es256_registered_but_unsupported.json",
+            "40_alg_eddsa_legacy_not_accepted.json",
+            "p01_issuer_key_bound.json",
+            "p02_issuer_key_self_mismatch.json",
+            "p04_rotation_one_hop.json",
+            "p06_rotation_self.json"
+          ]
+        }
+      }
+    },
+    {
+      "implementation": "SiliconFlow (Qwen/Qwen2.5-72B-Instruct)",
+      "source": "20261201T071720_qwen_aggregate.json",
+      "n": 47,
+      "buckets": {
+        "A_decided_when_should_defer": {
+          "n": 9,
+          "files": [
+            "08_future_anchor.json",
+            "12_evidence_unanchored.json",
+            "16_anchor_after_decided.json",
+            "18_observed_too_early.json",
+            "23_observed_after_check.json",
+            "26_pinned_skew_tight.json",
+            "29_anchor_before_observed.json",
+            "33_supersedes_parent_missing.json",
+            "p05_rotation_predecessor_missing.json"
+          ]
+        },
+        "B_deferred_when_decision_possible": {
+          "n": 4,
+          "files": [
+            "02_stale_overshoot.json",
+            "35_restore_with_remediation.json",
+            "p04_rotation_one_hop.json",
+            "p06_rotation_self.json"
+          ]
+        },
+        "C_same_side_different_word": {
+          "n": 15,
+          "files": [
+            "07_no_keystatus.json",
+            "09_status_outside_payload.json",
+            "17_key_id_mismatch.json",
+            "19_float_in_evidence.json",
+            "21_status_disagrees_with_evidence.json",
+            "22_evidence_other_key.json",
+            "24_checked_after_observed.json",
+            "28_rules_missing.json",
+            "30_rule_digest_mismatch.json",
+            "31_unknown_rule_version.json",
+            "38_schema_without_version.json",
+            "39_alg_es256_registered_but_unsupported.json",
+            "40_alg_eddsa_legacy_not_accepted.json",
+            "41_alg_not_in_registry.json",
+            "p03_key_not_authorized_issuer.json"
+          ]
+        },
+        "D_agree": {
+          "n": 19,
+          "files": [
+            "01_valid_fresh.json",
+            "03_window_endpoint.json",
+            "04_revoked_fresh.json",
+            "05_compromised.json",
+            "06_unknown_status.json",
+            "10_tampered_checked_at.json",
+            "11_evidence_mismatch.json",
+            "13_anchor_after_check.json",
+            "14_ed25519_valid.json",
+            "15_alg_inside_payload.json",
+            "20_suspended.json",
+            "25_decision_contradicts_status.json",
+            "27_pinned_skew_too_large.json",
+            "32_no_evidence_supplied.json",
+            "34_restore_without_remediation.json",
+            "36_previous_version.json",
+            "37_future_version.json",
+            "p01_issuer_key_bound.json",
+            "p02_issuer_key_self_mismatch.json"
+          ]
+        }
+      }
+    },
+    {
+      "implementation": "second implementation (Node)",
+      "source": "node_verdicts.json",
+      "n": 47,
+      "buckets": {
+        "D_agree": {
+          "n": 47,
+          "files": [
+            "01_valid_fresh.json",
+            "02_stale_overshoot.json",
+            "03_window_endpoint.json",
+            "04_revoked_fresh.json",
+            "05_compromised.json",
+            "06_unknown_status.json",
+            "07_no_keystatus.json",
+            "08_future_anchor.json",
+            "09_status_outside_payload.json",
+            "10_tampered_checked_at.json",
+            "11_evidence_mismatch.json",
+            "12_evidence_unanchored.json",
+            "13_anchor_after_check.json",
+            "14_ed25519_valid.json",
+            "15_alg_inside_payload.json",
+            "16_anchor_after_decided.json",
+            "17_key_id_mismatch.json",
+            "18_observed_too_early.json",
+            "19_float_in_evidence.json",
+            "20_suspended.json",
+            "21_status_disagrees_with_evidence.json",
+            "22_evidence_other_key.json",
+            "23_observed_after_check.json",
+            "24_checked_after_observed.json",
+            "25_decision_contradicts_status.json",
+            "26_pinned_skew_tight.json",
+            "27_pinned_skew_too_large.json",
+            "28_rules_missing.json",
+            "29_anchor_before_observed.json",
+            "30_rule_digest_mismatch.json",
+            "31_unknown_rule_version.json",
+            "32_no_evidence_supplied.json",
+            "33_supersedes_parent_missing.json",
+            "34_restore_without_remediation.json",
+            "35_restore_with_remediation.json",
+            "36_previous_version.json",
+            "37_future_version.json",
+            "38_schema_without_version.json",
+            "39_alg_es256_registered_but_unsupported.json",
+            "40_alg_eddsa_legacy_not_accepted.json",
+            "41_alg_not_in_registry.json",
+            "p01_issuer_key_bound.json",
+            "p02_issuer_key_self_mismatch.json",
+            "p03_key_not_authorized_issuer.json",
+            "p04_rotation_one_hop.json",
+            "p05_rotation_predecessor_missing.json",
+            "p06_rotation_self.json"
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "A_decided_when_should_defer_total": 16,
+    "note": "A is the cell that matters: evidence was insufficient, yet a determination was returned."
+  }
+}

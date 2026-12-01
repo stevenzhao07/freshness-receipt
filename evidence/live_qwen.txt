@@ -1,0 +1,88 @@
+key sha16 c16e5969afc0fa57
+cases 47
+01_valid_fresh.json                fixtures exp FRESH_VALID                  got FRESH_VALID                  OK 3.5s
+02_stale_overshoot.json            fixtures exp STALE_KEY_STATUS             got INDETERMINATE_EVIDENCE_NOT_SUPPLIED DIFF 4.3s
+03_window_endpoint.json            fixtures exp FRESH_VALID                  got FRESH_VALID                  OK 5.4s
+04_revoked_fresh.json              fixtures exp REVOKED                      got REVOKED                      OK 3.0s
+05_compromised.json                fixtures exp REVOKED                      got REVOKED                      OK 1.6s
+06_unknown_status.json             fixtures exp INDETERMINATE_UNKNOWN_STATUS got INDETERMINATE_UNKNOWN_STATUS OK 1.8s
+07_no_keystatus.json               fixtures exp INDETERMINATE_NO_KEY_STATUS  got INDETERMINATE_EVIDENCE_NOT_SUPPLIED DIFF 2.0s
+08_future_anchor.json              fixtures exp INDETERMINATE_FUTURE_ANCHOR  got REJECTED_MALFORMED           DIFF 2.3s
+09_status_outside_payload.json     fixtures exp REJECTED_UNSIGNED_FIELD      got REJECTED_BAD_SIGNATURE       DIFF 1.5s
+10_tampered_checked_at.json        fixtures exp REJECTED_BAD_SIGNATURE       got REJECTED_BAD_SIGNATURE       OK 1.5s
+11_evidence_mismatch.json          fixtures exp REJECTED_EVIDENCE_MISMATCH   got REJECTED_EVIDENCE_MISMATCH   OK 1.9s
+12_evidence_unanchored.json        fixtures exp INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK got FRESH_VALID                  DIFF 2.1s
+13_anchor_after_check.json         fixtures exp INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK got INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK OK 2.6s
+14_ed25519_valid.json              fixtures exp FRESH_VALID                  got FRESH_VALID                  OK 2.1s
+15_alg_inside_payload.json         fixtures exp FRESH_VALID                  got FRESH_VALID                  OK 2.2s
+16_anchor_after_decided.json       fixtures exp INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK got FRESH_VALID                  DIFF 3.0s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+17_key_id_mismatch.json            fixtures exp REJECTED_KEY_ID_MISMATCH     got FRESH_VALID                  DIFF 2.7s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+18_observed_too_early.json         fixtures exp INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY got FRESH_VALID                  DIFF 1.9s
+19_float_in_evidence.json          fixtures exp REJECTED_MALFORMED           got REJECTED_EVIDENCE_MISMATCH   DIFF 2.3s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+20_suspended.json                  fixtures exp INDETERMINATE_SUSPENDED      got INDETERMINATE_SUSPENDED      OK 2.3s
+21_status_disagrees_with_evidence.json fixtures exp REJECTED_EVIDENCE_MISMATCH   got REJECTED_MALFORMED           DIFF 2.4s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+22_evidence_other_key.json         fixtures exp REJECTED_EVIDENCE_MISMATCH   got REJECTED_KEY_ID_MISMATCH     DIFF 3.0s
+23_observed_after_check.json       fixtures exp INDETERMINATE_EVIDENCE_OBSERVED_AFTER_CHECK got FRESH_VALID                  DIFF 1.8s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+24_checked_after_observed.json     fixtures exp REJECTED_EVIDENCE_MISMATCH   got FRESH_VALID                  DIFF 2.2s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+25_decision_contradicts_status.json fixtures exp REJECTED_MALFORMED           got REJECTED_MALFORMED           OK 2.7s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+26_pinned_skew_tight.json          fixtures exp INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK got FRESH_VALID                  DIFF 2.2s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+27_pinned_skew_too_large.json      fixtures exp REJECTED_MALFORMED           got REJECTED_MALFORMED           OK 2.2s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+28_rules_missing.json              fixtures exp REJECTED_MALFORMED           got FRESH_VALID                  DIFF 2.1s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+29_anchor_before_observed.json     fixtures exp INDETERMINATE_EVIDENCE_ANCHOR_BEFORE_OBSERVATION got FRESH_VALID                  DIFF 3.5s
+30_rule_digest_mismatch.json       fixtures exp REJECTED_UNKNOWN_RULESET     got FRESH_VALID                  DIFF 2.0s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+31_unknown_rule_version.json       fixtures exp REJECTED_UNKNOWN_RULESET     got FRESH_VALID                  DIFF 2.0s
+32_no_evidence_supplied.json       fixtures exp INDETERMINATE_EVIDENCE_NOT_SUPPLIED got INDETERMINATE_EVIDENCE_NOT_SUPPLIED OK 2.1s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+33_supersedes_parent_missing.json  fixtures exp INDETERMINATE_SUPERSESSION_UNVERIFIED got FRESH_VALID                  DIFF 2.0s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+34_restore_without_remediation.json fixtures exp INDETERMINATE_SUPERSESSION_UNVERIFIED got INDETERMINATE_SUPERSESSION_UNVERIFIED OK 2.3s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+35_restore_with_remediation.json   fixtures exp FRESH_VALID                  got INDETERMINATE_SUPERSESSION_UNVERIFIED DIFF 3.4s
+36_previous_version.json           fixtures exp REJECTED_UNSUPPORTED_SCHEMA  got REJECTED_UNSUPPORTED_SCHEMA  OK 1.5s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+37_future_version.json             fixtures exp REJECTED_UNSUPPORTED_SCHEMA  got REJECTED_UNSUPPORTED_SCHEMA  OK 1.4s
+38_schema_without_version.json     fixtures exp REJECTED_MALFORMED           got FRESH_VALID                  DIFF 2.0s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+39_alg_es256_registered_but_unsupported.json fixtures exp REJECTED_UNSUPPORTED_ALGORITHM got REJECTED_BAD_SIGNATURE       DIFF 1.5s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+40_alg_eddsa_legacy_not_accepted.json fixtures exp REJECTED_UNSUPPORTED_ALGORITHM got REJECTED_BAD_SIGNATURE       DIFF 1.5s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+41_alg_not_in_registry.json        fixtures exp REJECTED_MALFORMED           got REJECTED_BAD_SIGNATURE       DIFF 1.6s
+p01_issuer_key_bound.json          profile  exp FRESH_VALID                  got FRESH_VALID                  OK 2.4s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+p02_issuer_key_self_mismatch.json  profile  exp REJECTED_KEY_ID_MISMATCH     got REJECTED_KEY_ID_MISMATCH     OK 2.1s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+p03_key_not_authorized_issuer.json profile  exp REJECTED_KEY_ID_MISMATCH     got FRESH_VALID                  DIFF 2.0s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+p04_rotation_one_hop.json          profile  exp FRESH_VALID                  got INDETERMINATE_SUPERSESSION_UNVERIFIED DIFF 2.6s
+p05_rotation_predecessor_missing.json profile  exp INDETERMINATE_SUPERSESSION_UNVERIFIED got FRESH_VALID                  DIFF 1.9s
+  retry 0 HTTPError HTTP Error 429: Too Many Requests
+  retry 1 HTTPError HTTP Error 429: Too Many Requests
+p06_rotation_self.json             profile  exp REJECTED_MALFORMED           got INDETERMINATE_SUPERSESSION_UNVERIFIED DIFF 2.5s
+
+AGREE 19/47 -> C:\Users\SZYL\Doubao\chats\2026-11-30\new-chat-1\外审_20261201\20261201T071720_qwen_aggregate.json

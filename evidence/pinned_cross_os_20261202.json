@@ -1,0 +1,45 @@
+{
+  "stamp": "2026-12-03T05:45+08:00",
+  "what": "verify_all.py, every step it runs, on the same bytes that are published",
+  "measured_against": {
+    "pins": {
+      "tools": {
+        "sha256": "80e70beb1c99dc46155bf76469d0a908698cf80bca59634ebff4e66369b8f659",
+        "files": 49
+      },
+      "reference": {
+        "sha256": "0bf3c1dbb4a8744938937fcc479556c06b737b12df020cf2b08c1a4439fec7d6",
+        "files": 4
+      },
+      "corpus": {
+        "sha256": "d71f9a787539999bd7e8c89fe3b7faf40fd60864209b6ad7e52e8fb1f7ad99fc",
+        "files": 57
+      },
+      "spec": {
+        "sha256": "3122d41e55d449921926e57d7255a8a3084c38db37ffab325d9969a088be49b8",
+        "files": 2
+      }
+    },
+    "covers": "tools/ + reference/ + corpus/ + SPEC.md + SPEC-v6.md, digests taken in this working copy",
+    "rule": "no counts in this file: a receipt that states how many files existed is a receipt that goes stale; the gate counts at run time",
+    "note_on_ordering": "order of files in the digest is by sorted relative path, and bytecode caches ( __pycache__ , *.pyc ) plus .DS_Store are skipped: a consistency check that depends on who ran what where is a machine fingerprint, not a consistency check"
+  },
+  "runs": [
+    {
+      "os": "Windows 11, PowerShell 7.6.4, Python 3.13.18",
+      "how": "local working copy",
+      "command": "python tools/verify_all.py",
+      "steps": 42,
+      "result": "PASS - repository verifies on this machine"
+    },
+    {
+      "os": "Linux, git 2.34.1, Python 3.12.11",
+      "how": "anonymous https clone of the pushed commit, no credentials, no token",
+      "command": "git clone https://github.com/stevenzhao07/freshness-receipt && python3 tools/verify_all.py",
+      "steps": 42,
+      "result": "PASS - repository verifies on this machine"
+    }
+  ],
+  "what_this_does_not_prove": "Both machines are the author's. A green run here is reproduction of the published bytes, not a third-party receipt; C14 stays NOT CLAIMED. And a pinned receipt proves that the measurement matches the code it names — it does not prove the measurement was done by anyone other than the author.",
+  "note_on_ordering": "Each digest covers the group's files in sorted-path order with the exact bytes on disk; the manifest is regenerated first, then this receipt is repinned, then the manifest is regenerated once more so that the receipt that names the digest is itself inside the file it is pinned against. init and repin both drop this note (the note is not part of any digest), so it is restored by hand on every repin."
+}

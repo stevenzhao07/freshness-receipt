@@ -1,0 +1,30 @@
+{
+  "at": "2026-11-30T09:05:00Z",
+  "expected": "INDETERMINATE_SUSPENDED",
+  "keyName": "hmacTest",
+  "note": "暂停不等于 valid，也不等于 revoked；必须单独一个词",
+  "receipt": {
+    "payload": {
+      "alg": "HMAC-SHA256",
+      "decidedAt": "2026-11-30T09:00:00Z",
+      "decision": "deny",
+      "issuer": "https://example.invalid/issuer",
+      "keyStatus": {
+        "checkedAt": "2026-11-30T08:59:00Z",
+        "evidenceDigest": "sha256:39cf29115c8f2aca2d2e390eef15310a5278d29afdb0a49689e900bc0765594e",
+        "maxStalenessSeconds": 3600,
+        "resolver": "https://example.invalid/kms/status",
+        "status": "suspended"
+      },
+      "receiptId": "rf-2026-11-30-001",
+      "rules": {
+        "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+        "ruleVersion": "rf-4",
+        "skewSeconds": 300
+      },
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "79ef21674a0a62b0f0861e826b588e57b54b46c295acf2206c6e79c4e23a32e3"
+  }
+}

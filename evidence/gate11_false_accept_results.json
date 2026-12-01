@@ -1,0 +1,153 @@
+{
+ "generated_by": "gate11_false_accept.py",
+ "traps": 16,
+ "reference_rejects_all": true,
+ "reference_false_accepts": 0,
+ "node_cross": "41 rows compared, 0 node false-accepts",
+ "rows": [
+  {
+   "file": "12_evidence_unanchored.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "reference_verdict": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "reasonCode": "RF-08",
+   "trap_rejected": true,
+   "node_verdict": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK"
+  },
+  {
+   "file": "16_anchor_after_decided.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "reference_verdict": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "reasonCode": "RF-08",
+   "trap_rejected": true,
+   "node_verdict": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK"
+  },
+  {
+   "file": "17_key_id_mismatch.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "REJECTED_KEY_ID_MISMATCH",
+   "reference_verdict": "REJECTED_KEY_ID_MISMATCH",
+   "reasonCode": "RF-13",
+   "trap_rejected": true,
+   "node_verdict": "REJECTED_KEY_ID_MISMATCH"
+  },
+  {
+   "file": "23_observed_after_check.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "INDETERMINATE_EVIDENCE_OBSERVED_AFTER_CHECK",
+   "reference_verdict": "INDETERMINATE_EVIDENCE_OBSERVED_AFTER_CHECK",
+   "reasonCode": "RF-10",
+   "trap_rejected": true,
+   "node_verdict": "INDETERMINATE_EVIDENCE_OBSERVED_AFTER_CHECK"
+  },
+  {
+   "file": "24_checked_after_observed.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "REJECTED_EVIDENCE_MISMATCH",
+   "reference_verdict": "REJECTED_EVIDENCE_MISMATCH",
+   "reasonCode": "RF-12",
+   "trap_rejected": true,
+   "node_verdict": "REJECTED_EVIDENCE_MISMATCH"
+  },
+  {
+   "file": "26_pinned_skew_tight.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "reference_verdict": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "reasonCode": "RF-08",
+   "trap_rejected": true,
+   "node_verdict": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK"
+  },
+  {
+   "file": "27_pinned_skew_too_large.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "REJECTED_MALFORMED",
+   "reference_verdict": "REJECTED_MALFORMED",
+   "reasonCode": "RF-16",
+   "trap_rejected": true,
+   "node_verdict": "REJECTED_MALFORMED"
+  },
+  {
+   "file": "28_rules_missing.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "REJECTED_MALFORMED",
+   "reference_verdict": "REJECTED_MALFORMED",
+   "reasonCode": "RF-16",
+   "trap_rejected": true,
+   "node_verdict": "REJECTED_MALFORMED"
+  },
+  {
+   "file": "29_anchor_before_observed.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "INDETERMINATE_EVIDENCE_ANCHOR_BEFORE_OBSERVATION",
+   "reference_verdict": "INDETERMINATE_EVIDENCE_ANCHOR_BEFORE_OBSERVATION",
+   "reasonCode": "RF-11",
+   "trap_rejected": true,
+   "node_verdict": "INDETERMINATE_EVIDENCE_ANCHOR_BEFORE_OBSERVATION"
+  },
+  {
+   "file": "30_rule_digest_mismatch.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "REJECTED_UNKNOWN_RULESET",
+   "reference_verdict": "REJECTED_UNKNOWN_RULESET",
+   "reasonCode": "RF-17",
+   "trap_rejected": true,
+   "node_verdict": "REJECTED_UNKNOWN_RULESET"
+  },
+  {
+   "file": "33_supersedes_parent_missing.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "reference_verdict": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "reasonCode": "RF-19",
+   "trap_rejected": true,
+   "node_verdict": "INDETERMINATE_SUPERSESSION_UNVERIFIED"
+  },
+  {
+   "file": "p03_key_not_authorized_issuer.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "REJECTED_KEY_ID_MISMATCH",
+   "reference_verdict": "REJECTED_KEY_ID_MISMATCH",
+   "reasonCode": "RF-13",
+   "trap_rejected": true,
+   "node_verdict": null
+  },
+  {
+   "file": "p05_rotation_predecessor_missing.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "reference_verdict": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "reasonCode": "RF-19",
+   "trap_rejected": true,
+   "node_verdict": null
+  },
+  {
+   "file": "18_observed_too_early.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY",
+   "reference_verdict": "INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY",
+   "reasonCode": "RF-09",
+   "trap_rejected": true,
+   "node_verdict": "INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY"
+  },
+  {
+   "file": "31_unknown_rule_version.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "REJECTED_UNKNOWN_RULESET",
+   "reference_verdict": "REJECTED_UNKNOWN_RULESET",
+   "reasonCode": "RF-17",
+   "trap_rejected": true,
+   "node_verdict": "REJECTED_UNKNOWN_RULESET"
+  },
+  {
+   "file": "38_schema_without_version.json",
+   "model_verdict": "FRESH_VALID",
+   "expected": "REJECTED_MALFORMED",
+   "reference_verdict": "REJECTED_MALFORMED",
+   "reasonCode": "RF-16",
+   "trap_rejected": true,
+   "node_verdict": "REJECTED_MALFORMED"
+  }
+ ]
+}

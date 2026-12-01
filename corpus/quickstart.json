@@ -1,0 +1,29 @@
+{
+  "what": "Every command the README tells a stranger to run, what it is expected to do, and which one is the entry command that cannot be re-run from inside the gate that runs this file.",
+  "rules": [
+    "role=entry: this command is the one currently running; re-running it inside a copy would be recursion, not a promise, so it is listed instead of executed. That exception is written here, not implied by silence.",
+    "role=run: executed in a throwaway copy; it must exit with the declared code and print the declared substring.",
+    "A command printed by the page and not declared here is a failure. A command declared here and no longer printed by the page is stale, also a failure."
+  ],
+  "commands": [
+    {
+      "command": "python3 tools/verify_all.py",
+      "role": "entry",
+      "expect_rc": 0,
+      "expect_contains": "PASS - repository verifies on this machine"
+    },
+    {
+      "command": "python3 tools/run_traps.py --list",
+      "role": "run",
+      "expect_rc": 0,
+      "expect_contains": "16 controls"
+    },
+    {
+      "command": "python3 tools/run_traps.py --verdicts your_out.json",
+      "role": "run",
+      "expect_rc": 2,
+      "expect_contains": "no verdict file at your_out.json",
+      "note": "the page offers this line to a reader who has not produced their own file yet; before this version it answered with a Python traceback, which reads as a bug in the guide. A missing file is a usage error: rc=2, one sentence, no stack."
+    }
+  ]
+}

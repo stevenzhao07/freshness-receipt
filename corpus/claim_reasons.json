@@ -1,0 +1,57 @@
+{
+  "what": "Every claim that no probe measures still has to say why — and now also say where a reader can check that the reason is true. A reason with no address is an opinion.",
+  "rules": [
+    "one entry per claim id, and the id must exist in CLAIMS.md",
+    "a claim that does have a probe must not appear here: a stale reason is refused, not ignored",
+    "the reason must be a sentence a reader can disagree with, at least eight words long",
+    "placeholder reasons (n/a, todo, later, tbd, see above) are refused",
+    "every reason carries at least one `where` path, and that path must exist in the repository",
+    "a `where` path that is a directory of third-party receipts must still be empty: if a receipt ever arrives, the reason that says none exists is no longer true"
+  ],
+  "reasons": {
+    "C3": {
+      "why": "Cross-operating-system agreement is an observation made by running the build twice, on two machines, and frozen as a receipt; no single tool can re-derive both machines at once, so the row points at the receipt instead of borrowing a number from one side.",
+      "where": ["evidence/pinned_cross_os_20261202.json"]
+    },
+    "C6": {
+      "why": "The claim is a property of the mapping, not a count: no refusal or abstention may turn into an accept. The gate enforces it over every pair, and a numeric probe would only restate the pass it already prints.",
+      "where": ["tools/check_registry.py"]
+    },
+    "C8": {
+      "why": "Inbound lossiness is a behaviour of the translation table, exercised case by case. The number a probe could catch would be the case count, which the corpus already pins; the claim itself is the direction of the mapping, and the gate fails when a direction flips.",
+      "where": ["tools/check_translation.py"]
+    },
+    "C9": {
+      "why": "The claim says the policy contains no score, weight or threshold at all. That is an absence, and an absence has no number to recount; the gate proves it by refusing an unknown-to-proceed edge in every tier.",
+      "where": ["tools/check_policy.py"]
+    },
+    "C13": {
+      "why": "English-only public pages with a separate Chinese page and a machine-translation entry is a layout rule. The gate pairs every page with its counterpart, and the pair count is already audited elsewhere; a probe here would measure the pairing twice.",
+      "where": ["tools/check_docs.py"]
+    },
+    "C14": {
+      "why": "No unrelated party has sent a receipt back, so there is nothing to measure. The row exists to say the missing thing is missing on purpose, and its status is NOT CLAIMED rather than AUTHOR-RUN.",
+      "where": ["evidence/third_party/"]
+    },
+    "C15": {
+      "why": "A distribution-free false-accept bound is not claimed: the corpus shows per-case refusals, which is weaker than a bound. The row is NOT CLAIMED precisely because a probe would have to measure a guarantee this project does not offer.",
+      "where": ["CLAIMS.md"]
+    },
+    "C16": {
+      "why": "Two halves: a quotation from an IETF draft, which the citation gate re-fetches and compares byte for byte, and a reading of which controls refuse when the anchor does not bound the observation, which is a human judgement over sixteen cases and has no single number attached.",
+      "where": ["tools/citation_rescan.py", "evidence/citation_rescan_20261202.json"]
+    },
+    "C19": {
+      "why": "The claim that the issuer's staleness window is bounded by default is NOT CLAIMED: the window is chosen by the issuer and published as a limit. A probe would measure the limit, not the claim, and the claim is that there is no bound the verifier can rely on.",
+      "where": ["reference/RULESET.json"]
+    },
+    "C21": {
+      "why": "Authenticating the anchor's own time in the default path is NOT CLAIMED, because the default path does not do it; what the receipts show is that the forged-time variants are refused. A probe would measure the refusal, which the mutation harness already counts.",
+      "where": ["tools/mutate_all.py"]
+    },
+    "C24": {
+      "why": "This row describes the measurement gate itself, so probing it from inside the same gate would recurse. Its behaviour is shown instead by the sabotage case that types a number into a reused record and watches the gate refuse it.",
+      "where": ["tools/check_claim_numbers.py"]
+    }
+  }
+}

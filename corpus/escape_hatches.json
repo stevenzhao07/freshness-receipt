@@ -1,0 +1,47 @@
+{
+  "what": "Every place the code can read an environment variable, with the reason it exists and what it can and cannot change.",
+  "hatches": [
+    {
+      "file": "tools/check_claim_numbers.py",
+      "var": "FR_NO_TOOL_PROBES",
+      "role": "recursion guard: inside a throwaway copy, tool probes that would start gate_mutations.py again are skipped, otherwise the harness starts itself forever",
+      "verdict_effect": "skips a step. A skipped step cannot turn a failure into a pass: the receipt arithmetic and the traps still run, and the dynamic half of escape_hatches.py proves a broken copy still exits non-zero with this door open",
+      "affects_verdict": false
+    },
+    {
+      "file": "tools/gate_mutations.py",
+      "var": "FR_NO_TOOL_PROBES",
+      "role": "the same guard seen from the harness side: the top-level sabotage case only runs when this is unset, so a nested run cannot re-enter the harness",
+      "verdict_effect": "skips the top-level case in nested runs only. The eleven per-gate saboteurs run regardless, and the top-level case is executed at every outermost pass",
+      "affects_verdict": false
+    },
+    {
+      "file": "tools/escape_hatches.py",
+      "var": "FR_NO_TOOL_PROBES",
+      "role": "this file's own recursion guard: the dynamic half, which runs verify_all.py, is skipped when the run is already nested",
+      "verdict_effect": "skips the dynamic half only; the static half always runs, and the dynamic half runs at every outermost pass",
+      "affects_verdict": false
+    },
+    {
+      "file": "tools/escape_hatches.py",
+      "var": "FR_NO_ESCAPE",
+      "role": "explicit opt-out used by check_claim_numbers.py when it re-runs this gate as a probe, so a probe does not start a second full verification",
+      "verdict_effect": "skips the dynamic half only, exactly as above; it is declared here so it cannot be an undeclared door",
+      "affects_verdict": false
+    },
+    {
+      "file": "tools/entry_run.py",
+      "var": "FR_ENTRY_DEPTH",
+      "role": "recursion guard: when entry_run.py is invoked by the verify_all.py of a throwaway copy it is already following the page, so it does not copy the repository a second time",
+      "verdict_effect": "skips one level of following, and only inside a copy. The outermost run always follows the page in full, and escape_hatches.py opens this door together with the others and still requires a broken copy to fail",
+      "affects_verdict": false
+    },
+    {
+      "file": "tools/entry_run.py",
+      "var": "FR_NO_TOOL_PROBES",
+      "role": "when this gate is itself the thing being sabotaged inside a copy, it follows the page's numbers and network marks but does not run a second full build; the copy it is in is already the build",
+      "verdict_effect": "skips the execution half only, and only when the harness has already declared a nested run. It cannot turn a FAIL into a PASS: the network marking and command existence checks still run, and both sabotage cases for this gate break them",
+      "affects_verdict": false
+    }
+  ]
+}

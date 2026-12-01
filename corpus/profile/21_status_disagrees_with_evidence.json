@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-30T09:05:00Z",
+  "evidence": {
+    "anchor": {
+      "at": "2026-11-30T08:59:10Z",
+      "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "method": "rfc3161"
+    },
+    "core": {
+      "observedAt": "2026-11-30T08:58:50Z",
+      "status": "revoked",
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "expected": "REJECTED_EVIDENCE_MISMATCH",
+  "keyName": "hmacTest",
+  "note": "回执写 valid，证据写 revoked，摘要对得上——拒绝伪造之外，还要拒绝忽略",
+  "receipt": {
+    "payload": {
+      "alg": "HMAC-SHA256",
+      "decidedAt": "2026-11-30T09:00:00Z",
+      "decision": "allow",
+      "issuer": "https://example.invalid/issuer",
+      "keyStatus": {
+        "checkedAt": "2026-11-30T08:59:00Z",
+        "evidenceDigest": "sha256:3ec763a90de23cf3bed7b0a52ae80bf21a40c693c4a27c32cd87a4504720e6e4",
+        "maxStalenessSeconds": 3600,
+        "resolver": "https://example.invalid/kms/status",
+        "status": "valid"
+      },
+      "receiptId": "rf-2026-11-30-001",
+      "rules": {
+        "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+        "ruleVersion": "rf-4",
+        "skewSeconds": 300
+      },
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "9e413cd0455c2803615d6300d753543706f65e85788c597f7af6276aae215df1"
+  }
+}

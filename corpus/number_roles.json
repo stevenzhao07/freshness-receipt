@@ -1,0 +1,16 @@
+{
+  "what": "Why a gate that the build runs has no claim quoting its number. Five of the thirty-eight gates are never quoted by a probe. Each says why here, and the list is kept short on purpose: if half the build could be declared 'not a number', the declaration would be a way of never being quoted.",
+  "rules": [
+    "one entry per gate that no probe quotes, and the gate must really be run by verify_all.py",
+    "a gate that does have a probe quoting it must not appear here: a stale declaration is refused",
+    "the reason must be a sentence, at least eight words long",
+    "the declared list may not reach half of the gates; past that, declaring has replaced quoting"
+  ],
+  "silent": {
+    "check_claim_numbers.py": "This gate is the measurement itself: it compares every other claim to its tool, and a row inside it describing its own counts would be measuring the measurer, which is what C24 already refuses to do.",
+    "check_claims.py": "The claim it enforces is a pointer property, not a quantity: every row must point at something that exists and is executed. There is no number in the claim to recount, so there is nothing for a probe to quote.",
+    "check_docs.py": "It enforces a layout rule between English pages and their Chinese counterparts, and the pair count it walks is already quoted by the documentation walk elsewhere; quoting the same pair count here would be the same number counted twice.",
+    "check_policy.py": "The claim is an absence: no score, no weight, no threshold, and no unknown-to-proceed edge in any tier. An absence yields no number, so a probe would have nothing to compare against.",
+    "gate_coverage.py": "Both of its numbers already live in other claims: the number of steps is quoted by C47 and the number of sabotage cases by C28 and C39. Quoting them a third time here would be reporting one quantity three times as if it were three findings."
+  }
+}

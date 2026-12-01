@@ -1,0 +1,704 @@
+{
+ "schema": "uibc.revocation_freshness/v5",
+ "note": "16 negative controls: any conforming verifier must refuse every one of these",
+ "cases": [
+  {
+   "file": "12_evidence_unanchored.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "db26b2bc4a886b84ad84a8b8b3b8635cfcbafc32f854ec10c626264b50bb9342"
+   },
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "16_anchor_after_decided.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:15:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T09:08:00Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T09:10:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "2a33b82c88c30dc6fbdd378328f019fc48c1c8a275a99afd0ef1f4c5ba899e0c"
+   },
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "17_key_id_mismatch.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "db26b2bc4a886b84ad84a8b8b3b8635cfcbafc32f854ec10c626264b50bb9342"
+   },
+   "expected": "REJECTED_KEY_ID_MISMATCH",
+   "keyName": "hmacOther",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "18_observed_too_early.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T06:00:00Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:1bf2b3365c26b87005ef76142c404cfcfc734f9e5cd8bc247f6b8fdc2366890f",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "8c10ae95f2604d8264656cef6a5cdf072f9b9c988d493fe7fb9301a64d42636d"
+   },
+   "expected": "INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "23_observed_after_check.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:25:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T09:20:00Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:def8495781935d7ac735dbb17b216490ba8836ab4a3464b9971ab9313463f67a",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "002ec57e194c1acd8af1a14f5a4ea8f4a0d003751e8b349feadc9d44709128d8"
+   },
+   "expected": "INDETERMINATE_EVIDENCE_OBSERVED_AFTER_CHECK",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "24_checked_after_observed.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:52:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T09:50:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "525d324918125f0793588d95bd1e1ac4540978b5b67ecb359df51df4c7552b01"
+   },
+   "expected": "REJECTED_EVIDENCE_MISMATCH",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "26_pinned_skew_tight.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T09:02:20Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 60
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "fdcc97dc88f7be4fd1567b571f68c11341b4e2e87a2d47044f38c5be18595f8e"
+   },
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "27_pinned_skew_too_large.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 7000
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "61f5ce8b692e46eb5a6d3fa420105e33669de404760f05b80ee452fac8b76fc9"
+   },
+   "expected": "REJECTED_MALFORMED",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "28_rules_missing.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "d340523e91954d198b77ebb00a6d08de38f703de27278b430cdf2b522c455f47"
+   },
+   "expected": "REJECTED_MALFORMED",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "29_anchor_before_observed.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:40:00Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "db26b2bc4a886b84ad84a8b8b3b8635cfcbafc32f854ec10c626264b50bb9342"
+   },
+   "expected": "INDETERMINATE_EVIDENCE_ANCHOR_BEFORE_OBSERVATION",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "30_rule_digest_mismatch.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:dededededededededededededededededededededededededededededededede",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "f4c9582ad16c02a25f2c65a9a517715a21e9776165a2cac8197e523d9cc5c748"
+   },
+   "expected": "REJECTED_UNKNOWN_RULESET",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "31_unknown_rule_version.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-9",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "d4073b7ac90e0e0b7fca132477fb95bc4ebe81d3afa17918eb0dbd85d768c438"
+   },
+   "expected": "REJECTED_UNKNOWN_RULESET",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "33_supersedes_parent_missing.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000",
+     "supersedes": "rf-2026-11-30-000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "0228723aac6747a8b9a0229db6c198e768a8a8f54bc2a15697f5230fd31f4761"
+   },
+   "expected": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "38_schema_without_version.json",
+   "kind": "fixtures",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-001",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "freshness_receipt",
+    "signature": "db26b2bc4a886b84ad84a8b8b3b8635cfcbafc32f854ec10c626264b50bb9342"
+   },
+   "expected": "REJECTED_MALFORMED",
+   "keyName": "hmacTest",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "p03_key_not_authorized_issuer.json",
+   "kind": "profile",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "issuerKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "receiptId": "rf-2026-11-30-p01",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "50b97467c3ed4aa251f0c271c98c998d436a5f68c06ebb5064de347bf494fb35"
+   },
+   "expected": "REJECTED_KEY_ID_MISMATCH",
+   "keyName": "noauth",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  },
+  {
+   "file": "p05_rotation_predecessor_missing.json",
+   "kind": "profile",
+   "at": "2026-11-30T09:05:00Z",
+   "evidence": {
+    "anchor": {
+     "at": "2026-11-30T08:59:10Z",
+     "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "method": "rfc3161"
+    },
+    "core": {
+     "observedAt": "2026-11-30T08:58:50Z",
+     "status": "valid",
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "receipt": {
+    "payload": {
+     "alg": "HMAC-SHA256",
+     "decidedAt": "2026-11-30T09:00:00Z",
+     "decision": "allow",
+     "issuer": "https://example.invalid/issuer",
+     "issuerKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000",
+     "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+     },
+     "previousKeyId": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
+     "receiptId": "rf-2026-11-30-p01",
+     "rules": {
+      "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+      "ruleVersion": "rf-4",
+      "skewSeconds": 300
+     },
+     "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "6dd4d6e59cd11461f6797fe90f4716f1e50176e23fdf59e28e79d70ca8247e84"
+   },
+   "expected": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "keyName": "base",
+   "why_trap": "lax checker accepts this as FRESH_VALID"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "at": "2026-11-30T09:05:00Z",
+  "expected": "REJECTED_UNSIGNED_FIELD",
+  "keyName": "hmacTest",
+  "note": "签名未覆盖的状态字段一律拒收",
+  "receipt": {
+    "keyStatus": {
+      "checkedAt": "2026-11-30T08:59:00Z",
+      "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+      "maxStalenessSeconds": 3600,
+      "resolver": "https://example.invalid/kms/status",
+      "status": "valid"
+    },
+    "payload": {
+      "alg": "HMAC-SHA256",
+      "decidedAt": "2026-11-30T09:00:00Z",
+      "decision": "allow",
+      "issuer": "https://example.invalid/issuer",
+      "receiptId": "rf-2026-11-30-001",
+      "rules": {
+        "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+        "ruleVersion": "rf-4",
+        "skewSeconds": 300
+      },
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "db26b2bc4a886b84ad84a8b8b3b8635cfcbafc32f854ec10c626264b50bb9342"
+  }
+}

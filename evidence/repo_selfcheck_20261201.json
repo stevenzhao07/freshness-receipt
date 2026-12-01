@@ -1,0 +1,31 @@
+{
+  "kind": "repo_selfcheck",
+  "what": "Anonymous download of the public repository, hash verification, and three harness modes run in a clean directory.",
+  "repo": "https://github.com/stevenzhao07/freshness-receipt",
+  "ref": "refs/heads/main",
+  "commit": "dfbb9119d5b154171f24994bbf284469d3bc6a33",
+  "tree": "6e2facc4d18c63ce26988e77ad0fdd74d6ac302b",
+  "transport": "https://codeload.github.com/stevenzhao07/freshness-receipt/tar.gz/refs/heads/main",
+  "credentials_used": "none (anonymous pull; no token passed)",
+  "tarball": {"bytes": 48972, "sha256": "917729a825c61f709504c3b87b0b08491eeb23af5c19082938807a30d3cbac23"},
+  "results": {
+    "sha256sums": {"checked": 25, "mismatch": 0, "missing": 0},
+    "list_mode": {"cases": 16, "rc": 0},
+    "reference_mode": {"refused": 16, "total": 16, "false_accepts": 0, "reason_deltas": 0, "rc": 0},
+    "verdicts_mode_fed_with_node_implementation": {"refused": 16, "total": 16, "false_accepts": 0, "reason_deltas": 0, "rc": 0}
+  },
+  "harness_negative_control": {
+    "what": "Removed reference/RULESET.json and re-ran --reference, to prove 16/16 is not a blind pass.",
+    "observed": {"refused": 16, "reason_deltas": 11, "rc": 1},
+    "note": "A missing rule registry makes the reference decider refuse everything for the wrong reason; the harness now flags that as a failure instead of a pass."
+  },
+  "runner": "Steven Zhao's agent on DESKTOP-IGJBTUB (Windows 11, Python 3.13.18, bsdtar)",
+  "third_party": false,
+  "collaborator": false,
+  "checked_at": "2026-12-01T08:24:00+08:00",
+  "caveats": [
+    "Anonymous network path only. The runner and the author are the same party; this is not an unrelated third-party receipt (S9/G5 still open).",
+    "The remote commit object sha differs from the local pre-push commit because GitHub re-encodes commit metadata; file-level identity is established by blob and tree equality (26/26 blobs, tree 6e2facc4).",
+    "Contents of docs/ and evidence/ are our own notes and raw model transcripts; none of them is an endorsement."
+  ]
+}

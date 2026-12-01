@@ -1,0 +1,6 @@
+{
+  "schema": "fr-gate-coverage/1",
+  "note": "every gate verify_all.py runs must be sabotaged, adversarial by design, or explained here. An empty list is an honest empty list, not a pass.",
+  "exemptions": {},
+  "exemptions_note": "a gate listed here is a gate nobody has broken yet; write the reason, do not leave it silent"
+}

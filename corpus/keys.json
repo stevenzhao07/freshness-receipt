@@ -1,0 +1,42 @@
+{
+  "note": "Test vectors only. Merged from fixtures/manifest.json and profile/manifest.json; neither file contains production key material.",
+  "keys": {
+    "edTest": {
+      "alg": "ED25519",
+      "keyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000",
+      "publicKey": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664"
+    },
+    "hmacOther": {
+      "alg": "HMAC-SHA256",
+      "keyId": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+      "secretHex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
+    },
+    "hmacTest": {
+      "alg": "HMAC-SHA256",
+      "keyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000",
+      "secretHex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
+    },
+    "base": {
+      "alg": "HMAC-SHA256",
+      "issuers": [
+        "https://example.invalid/issuer"
+      ],
+      "keyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000",
+      "secretHex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
+    },
+    "noauth": {
+      "alg": "HMAC-SHA256",
+      "issuers": [
+        "https://example.invalid/other"
+      ],
+      "keyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000",
+      "secretHex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
+    },
+    "prev": {
+      "alg": "HMAC-SHA256",
+      "issuers": [],
+      "keyId": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
+      "secretHex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
+    }
+  }
+}

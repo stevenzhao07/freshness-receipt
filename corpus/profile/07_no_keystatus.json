@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-30T09:05:00Z",
+  "expected": "INDETERMINATE_NO_KEY_STATUS",
+  "keyName": "hmacTest",
+  "note": "缺失不等于有效",
+  "receipt": {
+    "payload": {
+      "alg": "HMAC-SHA256",
+      "decidedAt": "2026-11-30T09:00:00Z",
+      "decision": "allow",
+      "issuer": "https://example.invalid/issuer",
+      "receiptId": "rf-2026-11-30-001",
+      "rules": {
+        "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+        "ruleVersion": "rf-4",
+        "skewSeconds": 300
+      },
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "2adb9902446d74960f1b29cd00cff3a3daa2bafa00cd89563b3a24753b52b4db"
+  }
+}

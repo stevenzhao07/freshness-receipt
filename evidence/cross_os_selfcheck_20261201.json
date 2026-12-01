@@ -1,0 +1,44 @@
+{
+  "kind": "repo_selfcheck_cross_os",
+  "repo": "https://github.com/stevenzhao07/freshness-receipt",
+  "ref": "refs/heads/main",
+  "commit": "8b0a6e7c7d388e7a18a184e7aa127ff3278eba88",
+  "tree": "f6055027daa17d7600ca2128ad7a57c27c129db4",
+  "transport": "git clone https://github.com/stevenzhao07/freshness-receipt.git (anonymous, no credentials)",
+  "runs": [
+    {
+      "platform": "Windows 11 (DESKTOP-IGJBTUB)",
+      "python": "3.13.18",
+      "git": "2.47.1.windows.1",
+      "command": "python tools/verify_all.py",
+      "result": {"hashes": "30/30", "registry": "PASS", "reference_mode": "16/16, 0 reason-delta", "verdicts_mode": "16/16, 0 reason-delta", "overall": "PASS", "rc": 0}
+    },
+    {
+      "platform": "Linux 6.6.95.bck.4-rc6-amd64 x86_64 (cloud VM, separate network)",
+      "python": "3.12.11",
+      "git": "2.34.1",
+      "command": "python3 tools/verify_all.py",
+      "result": {"hashes": "30/30", "registry": "PASS", "reference_mode": "16/16, 0 reason-delta", "verdicts_mode": "16/16, 0 reason-delta", "overall": "PASS", "rc": 0}
+    }
+  ],
+  "harness_negative_controls": [
+    {"what": "delete reference/RULESET.json, run --reference", "observed": "16/16 refused but 11 reason-deltas, rc=1", "verdict": "harness refuses to hand out a blind pass"},
+    {"what": "append one byte to SPEC.md", "observed": "hash mismatch detected, rc=1", "verdict": "byte-level tamper is caught"},
+    {"what": "inject allow_map REJECTED_KEY_ID_MISMATCH -> FRESH_VALID", "observed": "inflation detected, rc=1", "verdict": "a refusal cannot be translated into an accept"}
+  ],
+  "defect_found_and_fixed_in_this_round": [
+    "SHA256SUMS produced by PowerShell Set-Content ended its last line with CRLF, so sha256sum -c on Linux reported 'tools/run_traps.py\\r: No such file or directory'. Rewritten with LF everywhere, and tools/verify_all.py now normalises newlines before parsing.",
+    "docs filenames were non-ASCII and mojibaked under bsdtar; renamed to ASCII slugs.",
+    "run_traps.py could not find the corpus after the layout move; now resolves both layouts.",
+    "reference/ shipped without RULESET.json, so every case was refused for the wrong reason; now bundled, and reason mismatches fail the run."
+  ],
+  "third_party": false,
+  "collaborator": false,
+  "runner": "same operator, two machines, two networks",
+  "checked_at": "2026-12-01T09:32:00+08:00",
+  "caveats": [
+    "Two machines and two networks is stronger than one, but it is still the same operator. No unrelated third-party receipt exists (S9/G5 open).",
+    "The Linux VM is a second environment under the same account, not an independent evaluator.",
+    "Everything here establishes reproducibility of our own corpus, not the truth of any external claim."
+  ]
+}

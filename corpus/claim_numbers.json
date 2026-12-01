@@ -1,0 +1,754 @@
+{
+  "what": "Numbers a claim states in prose, and where they come from. Two kinds of probe: 'tool' (rerun the tool and read its stdout) and 'file' (arithmetic over the evidence receipt that holds them — a stated count must equal the rows listed beside it). A claim with no probe is listed as unmeasured, never counted as verified.",
+  "probes": [
+    {
+      "id": "C1",
+      "kind": "tool",
+      "tool": "run_traps.py",
+      "args": [
+        "--reference"
+      ],
+      "regex": "(\\d+)/16 refused",
+      "expect": [
+        16
+      ],
+      "note": "the denominator is in the pattern, so a shrinking corpus cannot make this pass by accident"
+    },
+    {
+      "id": "C2",
+      "kind": "file",
+      "file": "evidence/node_verdicts.json",
+      "checks": [
+        {
+          "at": [],
+          "op": "len",
+          "expect": 47
+        }
+      ],
+      "note": "the file must hold as many verdicts as the claim says cases there are"
+    },
+    {
+      "id": "C4",
+      "kind": "tool",
+      "tool": "check_composition.py",
+      "args": [],
+      "regex": "checks=(\\d+) across (\\d+) negative case\\(s\\) and (\\d+) golden case\\(s\\)",
+      "expect": [
+        80,
+        16,
+        0
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "tool",
+      "tool": "check_registry.py",
+      "args": [],
+      "regex": "reference verdicts: (\\d+), reason codes: (\\d+)",
+      "expect": [
+        21,
+        21
+      ]
+    },
+    {
+      "id": "C7",
+      "kind": "tool",
+      "tool": "check_translation.py",
+      "args": [],
+      "regex": "three_word: (\\d+)/(\\d+) verdicts translated with family preserved",
+      "expect": [
+        21,
+        21
+      ]
+    },
+    {
+      "id": "C10",
+      "kind": "file",
+      "file": "evidence/abstention_counts_20261201.json",
+      "checks": [
+        {
+          "at": [
+            "implementations",
+            0,
+            "buckets",
+            "A_decided_when_should_defer",
+            "n"
+          ],
+          "op": "value",
+          "expect": 7
+        },
+        {
+          "at": [
+            "implementations",
+            0,
+            "buckets",
+            "A_decided_when_should_defer",
+            "files"
+          ],
+          "op": "len",
+          "expect": 7
+        },
+        {
+          "at": [
+            "implementations",
+            1,
+            "buckets",
+            "A_decided_when_should_defer",
+            "n"
+          ],
+          "op": "value",
+          "expect": 9
+        },
+        {
+          "at": [
+            "implementations",
+            1,
+            "buckets",
+            "A_decided_when_should_defer",
+            "files"
+          ],
+          "op": "len",
+          "expect": 9
+        }
+      ],
+      "note": "n and the number of case ids beside it must agree, so a count cannot outrun its own list"
+    },
+    {
+      "id": "C11",
+      "kind": "file",
+      "file": "evidence/20261201T070857_aggregate.json",
+      "checks": [
+        {
+          "at": [
+            "cases"
+          ],
+          "op": "value",
+          "expect": 47
+        },
+        {
+          "at": [
+            "agree"
+          ],
+          "op": "value",
+          "expect": 26
+        },
+        {
+          "at": [
+            "rows"
+          ],
+          "op": "len",
+          "expect": 47
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "kind": "file",
+      "file": "evidence/20261201T071720_qwen_aggregate.json",
+      "checks": [
+        {
+          "at": [
+            "cases"
+          ],
+          "op": "value",
+          "expect": 47
+        },
+        {
+          "at": [
+            "agree"
+          ],
+          "op": "value",
+          "expect": 19
+        },
+        {
+          "at": [
+            "rows"
+          ],
+          "op": "len",
+          "expect": 47
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "kind": "file",
+      "file": "evidence/linkcheck_20261201.json",
+      "checks": [
+        {
+          "at": [
+            "pass"
+          ],
+          "op": "value",
+          "expect": 12
+        },
+        {
+          "at": [
+            "rows"
+          ],
+          "op": "len",
+          "expect": 12
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "kind": "file",
+      "file": "evidence/linkcheck_20261202.json",
+      "checks": [
+        {
+          "at": [
+            "checked"
+          ],
+          "op": "value",
+          "expect": 11
+        },
+        {
+          "at": [
+            "reachable_and_marker"
+          ],
+          "op": "value",
+          "expect": 11
+        },
+        {
+          "at": [
+            "results"
+          ],
+          "op": "len",
+          "expect": 11
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "kind": "tool",
+      "tool": "forge.py",
+      "args": [],
+      "regex": "attacks refused: (\\d+)/(\\d+) \\| known limit documented: (\\d+)",
+      "expect": [
+        13,
+        13,
+        2
+      ]
+    },
+    {
+      "id": "C20",
+      "kind": "tool",
+      "tool": "mutate_all.py",
+      "args": [],
+      "regex": "mutations: (\\d+) .* equivalences: (\\d+)/(\\d+) accepted",
+      "expect": [
+        97,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "C22",
+      "kind": "tool",
+      "tool": "check_anchor.py",
+      "args": [],
+      "regex": "(\\d+) cases: (\\d+) anchored, (\\d+) refused",
+      "expect": [
+        11,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "C25",
+      "kind": "tool",
+      "tool": "run_traps_v6.py",
+      "args": [],
+      "regex": "(\\d+)/16 refused",
+      "expect": [
+        16
+      ],
+      "note": "the same denominator as C1, so the migrated corpus cannot shrink quietly"
+    },
+    {
+      "id": "C26",
+      "kind": "tool",
+      "tool": "mutate_v6.py",
+      "args": [],
+      "regex": "(\\d+)/(\\d+) tamperings refused by v6",
+      "expect": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "C27",
+      "kind": "tool",
+      "tool": "independent_pins.py",
+      "args": [],
+      "regex": "manifest: (?:\\d+) listed, (?:\\d+) on disk, (0) missing, (0) unlisted",
+      "expect": [
+        0,
+        0
+      ],
+      "note": "the zeros are literal in the pattern, so a non-zero count stops matching instead of quietly passing; file totals are not restated in the claim because they would go stale"
+    },
+    {
+      "id": "C27",
+      "kind": "tool",
+      "tool": "independent_pins.py",
+      "args": [],
+      "regex": "pins: (\\d+)/(\\d+) groups match",
+      "expect": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "C27",
+      "kind": "tool",
+      "tool": "independent_pins.py",
+      "args": [],
+      "regex": "tamper: (\\d+)/(\\d+) detected",
+      "expect": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "C28",
+      "kind": "tool",
+      "tool": "gate_mutations.py",
+      "args": [],
+      "regex": "baseline: (\\d+)/(\\d+) gates pass before sabotage",
+      "expect": [
+        45,
+        45
+      ]
+    },
+    {
+      "id": "C28",
+      "kind": "tool",
+      "tool": "gate_mutations.py",
+      "args": [],
+      "regex": "gates: (\\d+)/(\\d+) failed when sabotaged",
+      "expect": [
+        45,
+        45
+      ]
+    },
+    {
+      "id": "C39",
+      "kind": "tool",
+      "tool": "gate_mutations.py",
+      "args": [],
+      "regex": "gates: (\\d+)/(\\d+) failed when sabotaged",
+      "expect": [
+        45,
+        45
+      ],
+      "note": "read off the record verify_all wrote on this pass, not a second run; check_claim_numbers refuses a reused record whose numbers disagree with the harness source (a record claiming 3 cases against 20 listed exits 1)"
+    },
+    {
+      "id": "C23",
+      "kind": "tool",
+      "tool": "check_evidence.py",
+      "args": [
+        "--selftest"
+      ],
+      "regex": "self-test: (\\d+)/(\\d+) synthetic receipts",
+      "expect": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "C29",
+      "kind": "tool",
+      "tool": "gate_mutations.py",
+      "args": [],
+      "regex": "top: rc=(\\d+), remaining_pass_lines=(\\d+)",
+      "expect": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "C30",
+      "kind": "tool",
+      "tool": "gate_mutations.py",
+      "args": [],
+      "regex": "meta: empty_case_list rc=(\\d+), unnamed_step rc=(\\d+)",
+      "expect": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "C31",
+      "kind": "tool",
+      "tool": "positive_controls.py",
+      "args": [],
+      "regex": "positive: (\\d+)/(\\d+) accepted \\| (\\d+) mislabelled",
+      "expect": [
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "C32",
+      "kind": "tool",
+      "tool": "runner_controls.py",
+      "args": [],
+      "regex": "runner controls: (\\d+) verified \\| (\\d+) declared absent \\| (\\d+) problem",
+      "expect": [
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "C33",
+      "kind": "tool",
+      "tool": "escape_hatches.py",
+      "args": [],
+      "regex": "hatches: (\\d+) declared \\| (\\d+) found \\| (\\d+) undeclared \\| (\\d+) stale",
+      "expect": [
+        6,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C34",
+      "kind": "tool",
+      "tool": "verdict_coverage.py",
+      "args": [],
+      "regex": "verdicts: (\\d+) declared \\| (\\d+) spoken \\| (\\d+) missing \\| (\\d+) unknown",
+      "expect": [
+        21,
+        21,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C35",
+      "kind": "tool",
+      "tool": "number_audit.py",
+      "args": [],
+      "regex": "audited: (\\d+) number.*? across (\\d+) page",
+      "expect": [
+        6,
+        46
+      ]
+    },
+    {
+      "id": "C36",
+      "kind": "tool",
+      "tool": "determinism.py",
+      "args": [],
+      "regex": "copies: 2 \\| commands: (\\d+) \\| failing: (\\d+) \\| differing: (\\d+)",
+      "expect": [
+        10,
+        0,
+        0
+      ],
+      "note": "the ceiling of this claim is ten commands; a command list that shrank, or one copy that failed, cannot pass"
+    },
+    {
+      "id": "C37",
+      "kind": "tool",
+      "tool": "quickstart.py",
+      "args": [],
+      "regex": "commands: (\\d+) declared \\| (\\d+) found \\| (\\d+) undeclared \\| (\\d+) stale \\| (\\d+) executed \\| (\\d+) entry",
+      "expect": [
+        3,
+        3,
+        0,
+        0,
+        2,
+        1
+      ],
+      "note": "declared and found are separate on purpose: a page that stopped printing a command cannot pass by declaring it forever"
+    },
+    {
+      "id": "C38",
+      "kind": "tool",
+      "tool": "grade_controls.py",
+      "args": [],
+      "regex": "controls: (\\d+) \\| cases per file: (\\d+) \\| problems: (\\d+)",
+      "expect": [
+        4,
+        16,
+        0
+      ],
+      "note": "the three false accepts and four omissions are asserted inside the gate; here only the count of controls and the clean summary are pinned"
+    },
+    {
+      "id": "C40",
+      "kind": "tool",
+      "tool": "manifest_coverage.py",
+      "args": [],
+      "regex": "files: \\d+ on disk \\| \\d+ in manifest \\| (\\d+) unlisted \\| (\\d+) absent",
+      "expect": [
+        0,
+        0
+      ],
+      "note": "the other direction of the manifest: nothing on disk is outside it"
+    },
+    {
+      "id": "C41",
+      "kind": "tool",
+      "tool": "link_audit.py",
+      "args": [],
+      "regex": "links: (\\d+) internal",
+      "expect": [
+        73
+      ],
+      "note": "the internal count is pinned as well as the broken count, so deleting a link cannot make a green run look cleaner"
+    },
+    {
+      "id": "C41",
+      "kind": "tool",
+      "tool": "link_audit.py",
+      "args": [],
+      "regex": "anchor-only \\| (\\d+) broken",
+      "expect": [
+        0
+      ],
+      "note": "the audit's own last word: how many relative links point at nothing"
+    },
+    {
+      "id": "C42",
+      "kind": "tool",
+      "tool": "reachability.py",
+      "args": [],
+      "regex": "pages: (\\d+) \\| reachable from README.md: (\\d+)",
+      "expect": [
+        72,
+        72
+      ],
+      "note": "pages reached must equal pages present, side by side in one sentence"
+    },
+    {
+      "id": "C42",
+      "kind": "tool",
+      "tool": "reachability.py",
+      "args": [],
+      "regex": "\\| orphans: (\\d+)",
+      "expect": [
+        0
+      ],
+      "note": "and no page may be left unarrivable"
+    },
+    {
+      "id": "C43",
+      "kind": "tool",
+      "tool": "tool_coverage.py",
+      "args": [],
+      "regex": "\\| (\\d+) unowned",
+      "expect": [
+        0
+      ],
+      "note": "a script in tools/ that belongs to nothing is refused"
+    },
+    {
+      "id": "C43",
+      "kind": "tool",
+      "tool": "tool_coverage.py",
+      "args": [],
+      "regex": "\\| (\\d+) stale",
+      "expect": [
+        0
+      ],
+      "note": "a ledger row that names a missing tool, or a role outside generator/library/entry, is refused"
+    },
+    {
+      "id": "C44",
+      "kind": "tool",
+      "tool": "evidence_coverage.py",
+      "args": [],
+      "regex": "\\| (\\d+) orphan",
+      "expect": [
+        0
+      ],
+      "note": "a record in evidence/ that nothing reads, nothing cites and nothing declares is refused"
+    },
+    {
+      "id": "C44",
+      "kind": "tool",
+      "tool": "evidence_coverage.py",
+      "args": [],
+      "regex": "\\| (\\d+) stale",
+      "expect": [
+        0
+      ],
+      "note": "a ledger row naming a missing file, a file already accounted for elsewhere, or a kind outside the three allowed is refused"
+    },
+    {
+      "id": "C45",
+      "kind": "tool",
+      "tool": "citation_rescan.py",
+      "args": [],
+      "regex": "citations: (\\d+) \\| fetched today: (\\d+) \\| marker found again: (\\d+) \\| drifted: (\\d+)",
+      "expect": [
+        23,
+        23,
+        23,
+        0
+      ],
+      "note": "a citation whose quote moved, whose counts disagree, or whose URL left its page is refused"
+    },
+    {
+      "id": "C45",
+      "kind": "tool",
+      "tool": "citation_rescan.py",
+      "args": [],
+      "regex": "\\| priors: (\\d+)",
+      "expect": [
+        2
+      ],
+      "note": "every rescan row must name a prior record and match its marker byte for byte"
+    },
+    {
+      "id": "C46",
+      "kind": "tool",
+      "tool": "external_claims.py",
+      "args": [],
+      "regex": "external claims: (\\d+) \\| matching a CLAIMS row: (\\d+)",
+      "expect": [
+        12,
+        12
+      ],
+      "note": "a public sentence that is not a row in CLAIMS.md, or carries a different status, is refused"
+    },
+    {
+      "id": "C46",
+      "kind": "tool",
+      "tool": "external_claims.py",
+      "args": [],
+      "regex": "\\| minimal steps: (\\d+)",
+      "expect": [
+        5
+      ],
+      "note": "the entry path must stay short and must name files that exist and tools the build runs"
+    },
+    {
+      "id": "C47",
+      "kind": "tool",
+      "tool": "entry_path.py",
+      "args": [],
+      "regex": "entry path: (\\d+) steps .* gates run: (\\d+)",
+      "expect": [
+        5,
+        42
+      ],
+      "note": "a page that drops a step, or misstates how many gates the build runs, is refused; the spelled word itself is checked by the gate, not by a digit probe"
+    },
+    {
+      "id": "C47",
+      "kind": "tool",
+      "tool": "entry_path.py",
+      "args": [],
+      "regex": "commands checked: (\\d+)",
+      "expect": [
+        5
+      ],
+      "note": "every command on the entry page must name a tool that exists and that verify_all runs"
+    },
+    {
+      "id": "C48",
+      "kind": "tool",
+      "tool": "entry_run.py",
+      "regex": "entry run: (\\d+) steps \\| commands: (\\d+) \\|.*? skipped: (\\d+) \\(network\\)",
+      "expect": [
+        5,
+        4,
+        1
+      ],
+      "note": "the page has five steps, four commands, and exactly one command that needs a network; the numbers are counted while following the page, not only while reading it"
+    },
+    {
+      "id": "C49",
+      "kind": "tool",
+      "tool": "offline_build.py",
+      "regex": "offline build: (\\d+) scripts .*? network tools: (\\d+)",
+      "expect": [
+        40,
+        1
+      ],
+      "note": "only one tool the build runs can reach the network, and it is the one with a --fetch flag the build never passes"
+    },
+    {
+      "id": "C50",
+      "kind": "tool",
+      "tool": "unmeasured_claims.py",
+      "regex": "unmeasured claims: (\\d+) with reason \\| (\\d+) without",
+      "expect": [
+        11,
+        0
+      ],
+      "note": "eleven claims are explained rather than measured, and not one of them is left silent"
+    },
+    {
+      "id": "C51",
+      "kind": "tool",
+      "tool": "reason_grounds.py",
+      "regex": "reason grounds: (\\d+) unmeasured \\| grounded: (\\d+) \\| third-party folders checked: (\\d+)",
+      "expect": [
+        11,
+        11,
+        1
+      ],
+      "note": "eleven reasons, eleven addresses, one inbox, and that inbox is empty"
+    },
+    {
+      "id": "C52",
+      "kind": "tool",
+      "tool": "evidence_shelf.py",
+      "regex": "evidence shelf: (\\d+) files \\| dated: (\\d+) \\|.*? expired: (\\d+)",
+      "expect": [
+        18,
+        18,
+        0
+      ],
+      "note": "eighteen records, all dated, none expired"
+    },
+    {
+      "id": "C53",
+      "kind": "tool",
+      "tool": "chronology.py",
+      "regex": "chronology: (\\d+) dated records .*? superseding pairs: (\\d+) \\| out of order: (\\d+)",
+      "expect": [
+        18,
+        2,
+        0
+      ],
+      "note": "eighteen records, two superseding pairs, nothing out of order"
+    },
+    {
+      "id": "C54",
+      "kind": "tool",
+      "tool": "number_quotes.py",
+      "regex": "number quotes: (\\d+) gates \\| quoted: (\\d+) \\|.*? declared: (\\d+) \\|",
+      "expect": [
+        40,
+        35,
+        5
+      ],
+      "note": "thirty-eight gates, thirty-three quoted, five explained"
+    },
+    {
+      "id": "C55",
+      "kind": "tool",
+      "tool": "external_numbers.py",
+      "args": [],
+      "regex": "external numbers: (\\d+) public rows \\| reconciled: (\\d+) \\| drifted: (\\d+)",
+      "expect": [
+        12,
+        12,
+        0
+      ],
+      "note": "the list you may read out loud is reconciled against the claim table on every run; before this gate four public sentences were still quoting counts from earlier versions"
+    }
+  ],
+  "rule": "If a tool prints a different number than the claim states, the claim is wrong, not the tool. If a receipt's stated count disagrees with the rows it lists, the receipt is wrong. Fix the sentence, or fix the receipt."
+}

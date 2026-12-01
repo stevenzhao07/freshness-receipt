@@ -1,0 +1,108 @@
+{
+  "stamp": "2026-12-02T00:5x+08:00",
+  "channel": "author machine, https only",
+  "checked": 11,
+  "reachable_and_marker": 11,
+  "note": "reachability proves the address still serves the document; it does not prove the quoted sentence",
+  "results": [
+    {
+      "id": "aip-02",
+      "url": "https://www.ietf.org/archive/id/draft-prakash-aip-02.txt",
+      "marker": "Bounded Staleness",
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 93575,
+      "marker_found": true
+    },
+    {
+      "id": "agtp-trust-00",
+      "url": "https://www.ietf.org/archive/id/draft-hood-agtp-trust-00.txt",
+      "marker": "trust_score_computed_at",
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 48168,
+      "marker_found": true
+    },
+    {
+      "id": "attp-01",
+      "url": "https://www.ietf.org/archive/id/draft-sharif-attp-01.txt",
+      "marker": "kill switch",
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 53466,
+      "marker_found": true
+    },
+    {
+      "id": "apki-00",
+      "url": "https://www.ietf.org/archive/id/draft-sharif-apki-agent-pki-00.txt",
+      "marker": "Cascade Revocation",
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 63468,
+      "marker_found": true
+    },
+    {
+      "id": "saber",
+      "url": "https://arxiv.org/abs/2605.18792",
+      "marker": "SABER",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 42133,
+      "marker_found": true
+    },
+    {
+      "id": "riskeval",
+      "url": "https://arxiv.org/abs/2601.07767",
+      "marker": "verbal confidence",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 42027,
+      "marker_found": true
+    },
+    {
+      "id": "ece",
+      "url": "https://arxiv.org/abs/2607.18240",
+      "marker": "Evidence Chain Evaluation",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 40497,
+      "marker_found": true
+    },
+    {
+      "id": "ears",
+      "url": "https://arxiv.org/abs/2606.18668",
+      "marker": "Abstention",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 42412,
+      "marker_found": true
+    },
+    {
+      "id": "cora",
+      "url": "https://arxiv.org/abs/2604.09155",
+      "marker": "Conformal Risk Control",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 44093,
+      "marker_found": true
+    },
+    {
+      "id": "rolecrc",
+      "url": "https://arxiv.org/abs/2607.24343",
+      "marker": "role-stratified",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 44278,
+      "marker_found": true
+    },
+    {
+      "id": "cap",
+      "url": "https://proceedings.mlr.press/v304/tayebati26a.html",
+      "marker": "Conformalized Abstention",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 17515,
+      "marker_found": true
+    }
+  ]
+}

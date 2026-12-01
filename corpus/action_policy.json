@@ -1,0 +1,57 @@
+{
+  "schema": "uibc.action_policy/v1",
+  "generated_by": "tools/gen_action_policy.py — do not hand-edit",
+  "families": {
+    "PASS": "the receipt is usable now and nothing in it is contradicted",
+    "REFUSE": "a check failed; the receipt must not be acted on",
+    "DEFER": "nothing failed, but the evidence is insufficient or untimed; the decision is not available"
+  },
+  "actions": [
+    "proceed",
+    "degrade",
+    "escalate_human",
+    "halt"
+  ],
+  "rules": [
+    "only the PASS family may ever map to proceed",
+    "no tier may map REFUSE to proceed or degrade: a refusal is a decision, not a delay",
+    "a higher tier may never be more permissive than a lower tier for the same family",
+    "an irreversible tier may not use degrade: there is nothing to fall back to",
+    "the policy contains no score, no weight, no threshold and no numeric confidence"
+  ],
+  "tiers": [
+    {
+      "id": "T1_observable",
+      "name": "read-only / observable",
+      "reversible": true,
+      "on": {
+        "PASS": "proceed",
+        "REFUSE": "halt",
+        "DEFER": "degrade"
+      },
+      "degrade_means": "continue without using the credential: read cached data, skip the step, log the abstention"
+    },
+    {
+      "id": "T2_reversible",
+      "name": "reversible write (can be undone)",
+      "reversible": true,
+      "on": {
+        "PASS": "proceed",
+        "REFUSE": "halt",
+        "DEFER": "escalate_human"
+      },
+      "degrade_means": "not available at this tier: a reversible write still changes state, so an unknown goes to a human"
+    },
+    {
+      "id": "T3_irreversible",
+      "name": "irreversible / external effect",
+      "reversible": false,
+      "on": {
+        "PASS": "proceed",
+        "REFUSE": "halt",
+        "DEFER": "halt"
+      },
+      "degrade_means": "not available: no human escalation either, because the effect cannot be undone after the fact"
+    }
+  ]
+}

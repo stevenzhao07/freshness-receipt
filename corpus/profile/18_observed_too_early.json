@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-30T09:05:00Z",
+  "evidence": {
+    "anchor": {
+      "at": "2026-11-30T08:59:10Z",
+      "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "method": "rfc3161"
+    },
+    "core": {
+      "observedAt": "2026-11-30T06:00:00Z",
+      "status": "valid",
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "expected": "INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY",
+  "keyName": "hmacTest",
+  "note": "把三小时前的观测当刚刚观测，等于绕开陈旧窗口",
+  "receipt": {
+    "payload": {
+      "alg": "HMAC-SHA256",
+      "decidedAt": "2026-11-30T09:00:00Z",
+      "decision": "allow",
+      "issuer": "https://example.invalid/issuer",
+      "keyStatus": {
+        "checkedAt": "2026-11-30T08:59:00Z",
+        "evidenceDigest": "sha256:1bf2b3365c26b87005ef76142c404cfcfc734f9e5cd8bc247f6b8fdc2366890f",
+        "maxStalenessSeconds": 3600,
+        "resolver": "https://example.invalid/kms/status",
+        "status": "valid"
+      },
+      "receiptId": "rf-2026-11-30-001",
+      "rules": {
+        "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+        "ruleVersion": "rf-4",
+        "skewSeconds": 300
+      },
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "8c10ae95f2604d8264656cef6a5cdf072f9b9c988d493fe7fb9301a64d42636d"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "stamp": "2026-12-02T01:05+08:00",
+  "version": 13,
+  "remote": "https://github.com/stevenzhao07/freshness-receipt",
+  "remote_main": "9ebbd1afebe557529eaab18587b4f84fbf2b89ea",
+  "tree": "4af2ad4539a779e99d89d5b93900bcabd23e8396",
+  "blobs": 89,
+  "sha256sums_entries": 88,
+  "note_on_digest": "SHA256SUMS is itself listed in SHA256SUMS, so its own digest is not pinned in this file; check it against the published file instead of against a number written here.",
+  "runs": [
+    {
+      "os": "Windows 11, PowerShell 7.6.4, Python 3.13.18",
+      "how": "local working copy, no network needed",
+      "command": "python tools\\verify_all.py",
+      "result": "PASS - repository verifies on this machine",
+      "detail": "hashes: 87 checked, 0 mismatch, 0 missing; 16/16 refused; 0 false-accept; 0 reason-delta"
+    },
+    {
+      "os": "Linux, git 2.34.1, Python 3.12.11",
+      "how": "anonymous https clone in a clean directory, no credentials, no token",
+      "command": "git clone https://github.com/stevenzhao07/freshness-receipt && python3 tools/verify_all.py",
+      "result": "PASS - repository verifies on this machine",
+      "detail": "identical eight steps; 16/16 refused; 0 false-accept; 0 reason-delta"
+    }
+  ],
+  "what_this_does_not_prove": "Both runs are by the author on two machines and two networks. This is not a third-party receipt; C14 stays NOT CLAIMED. It proves the published bytes reproduce, not that anyone independent has reproduced them."
+}

@@ -1,0 +1,63 @@
+{
+  "algorithms": {
+    "ED25519": "recommended",
+    "ES256": "unsupported",
+    "EdDSA": "legacy-not-accepted",
+    "HMAC-SHA256": "required"
+  },
+  "denyStatus": [
+    "revoked",
+    "compromised",
+    "expired"
+  ],
+  "evidenceRules": [
+    "E1 subjectKeyId matches the evidence subject",
+    "E2 status matches the observed status",
+    "E3 observation is not after the check",
+    "E4 check is not long after the observation",
+    "E5 decision agrees with status",
+    "E6 anchor is not before the observation",
+    "E7 FRESH_VALID requires an evidence object; DENY, indeterminate and stale outcomes do not",
+    "E8 supersedes requires the named predecessor, earlier than the successor; a valid successor of a denied predecessor requires remediation{digest:sha256, at} with at >= predecessor checkedAt"
+  ],
+  "notes": "v4 (rf-4): algorithms registry in the rule set (required/recommended accepted; other known names get REJECTED_UNSUPPORTED_ALGORITHM); E7 fail-closed; E8 supersession; unknown versions get REJECTED_UNSUPPORTED_SCHEMA; verdict output carries ruleDigest.",
+  "profile": "freshness-receipt rules v1 (rf-1)",
+  "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+  "ruleVersion": "rf-4",
+  "statusVocabulary": [
+    "valid",
+    "revoked",
+    "compromised",
+    "expired",
+    "unknown",
+    "suspended"
+  ],
+  "thresholds": {
+    "defaultSkewSeconds": 300,
+    "maxPinnedSkewSeconds": 3600,
+    "maxStalenessCapSeconds": 2592000
+  },
+  "verdicts": [
+    "FRESH_VALID",
+    "STALE_KEY_STATUS",
+    "REVOKED",
+    "INDETERMINATE_UNKNOWN_STATUS",
+    "INDETERMINATE_SUSPENDED",
+    "INDETERMINATE_NO_KEY_STATUS",
+    "INDETERMINATE_FUTURE_ANCHOR",
+    "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+    "INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY",
+    "INDETERMINATE_EVIDENCE_OBSERVED_AFTER_CHECK",
+    "INDETERMINATE_EVIDENCE_ANCHOR_BEFORE_OBSERVATION",
+    "REJECTED_EVIDENCE_MISMATCH",
+    "REJECTED_KEY_ID_MISMATCH",
+    "REJECTED_UNSIGNED_FIELD",
+    "REJECTED_BAD_SIGNATURE",
+    "REJECTED_MALFORMED",
+    "REJECTED_UNKNOWN_RULESET",
+    "INDETERMINATE_EVIDENCE_NOT_SUPPLIED",
+    "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+    "REJECTED_UNSUPPORTED_SCHEMA",
+    "REJECTED_UNSUPPORTED_ALGORITHM"
+  ]
+}

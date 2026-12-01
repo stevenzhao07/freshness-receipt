@@ -1,0 +1,33 @@
+{
+  "schema": "fr-runner-controls/1",
+  "note": "Six runners whose job is to refuse. Each must say where its positive side is: either a control it must accept (verified by re-running it), or a written statement that it has none. A missing entry is a failure, not a default.",
+  "runners": {
+    "forge.py": {
+      "status": "verified",
+      "accepts": "positive: ok",
+      "why": "prints a positive line for the one receipt that satisfies every rule, before the thirteen attacks"
+    },
+    "mutate_all.py": {
+      "status": "verified",
+      "accepts": "equivalences: 4/4 accepted",
+      "why": "four semantically equivalent time spellings must be accepted, or 'we refuse everything' would score the same"
+    },
+    "check_anchor.py": {
+      "status": "verified",
+      "accepts": "5 anchored, 6 refused",
+      "why": "five valid receipts must anchor; six anchor forgeries must not"
+    },
+    "run_traps.py": {
+      "status": "absent",
+      "why": "this file is a comparator, not a verifier: it takes an outside verdict file and checks that none of the sixteen is FRESH_VALID. It never produces a verdict of its own, so a positive control for it would test the outside verifier, not this file. The corpus it ships also carries zero FRESH_VALID-labelled cases (checked by positive_controls.py)."
+    },
+    "run_traps_v6.py": {
+      "status": "absent",
+      "why": "same shape as run_traps.py: it replays the sixteen controls against the v6 reference and compares reasons. It asserts no verdict of its own; the positive side of the v6 reference is covered by positive_controls.py under the v6 rule set."
+    },
+    "mutate_v6.py": {
+      "status": "absent",
+      "why": "it refuses six anchor tamperings and reports that v5 accepts the same tampering, but it does not demonstrate a v6 receipt it must accept; the v6 positive side is carried by positive_controls.py instead. This one is a real gap in this file, written down rather than papered over."
+    }
+  }
+}

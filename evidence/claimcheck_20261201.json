@@ -1,0 +1,221 @@
+{
+ "generated_by": "claimcheck.py",
+ "checked_at": "2026-11-30T23:30:47Z",
+ "peers": 8,
+ "all_hit": 8,
+ "with_gap": 0,
+ "rows": [
+  {
+   "peer": "kiliram",
+   "request_url": "https://www.ietf.org/archive/id/draft-kiliram-agent-trust-auth-framework-00.txt",
+   "final_url": "https://www.ietf.org/archive/id/draft-kiliram-agent-trust-auth-framework-00.txt",
+   "status": 200,
+   "bytes": 78849,
+   "our_claim": "跨域信任基质、身份/委托/证据/审计四件套",
+   "phrases_total": 3,
+   "phrases_found": 3,
+   "unsupported_phrases": [],
+   "hits": [
+    {
+     "phrase": "delegation",
+     "found": true,
+     "snippet": "ent identity, credentialing, cross-domain authorisation, delegation, revocation, and auditability. This document defines an architectural frame"
+    },
+    {
+     "phrase": "evidence",
+     "found": true,
+     "snippet": " . . . . . . . . 25 10. Auditability, Transparency, and Evidence . . . . . . . . . . 26 10.1. Audit Requirements . . . . . . . . . . . . ."
+    },
+    {
+     "phrase": "cross-domain",
+     "found": true,
+     "snippet": " 15 March 2026 A Trust and Authentication Framework for Cross-Domain Agent-to-Agent Communications draf"
+    }
+   ],
+   "checked_at": "2026-11-30T23:30:47Z"
+  },
+  {
+   "peer": "somoza",
+   "request_url": "https://www.ietf.org/archive/id/draft-somoza-atn-agent-trust-negotiation-01.txt",
+   "final_url": "https://www.ietf.org/archive/id/draft-somoza-atn-agent-trust-negotiation-01.txt",
+   "status": 200,
+   "bytes": 104293,
+   "our_claim": "四件产物 + 能力交集算法",
+   "phrases_total": 3,
+   "phrases_found": 3,
+   "unsupported_phrases": [],
+   "hits": [
+    {
+     "phrase": "capability",
+     "found": true,
+     "snippet": "y 2026 Expires: 29 November 2026 Agent Trust Negotiation: Capability, Delegation, and Provenance Binding for AI Agents "
+    },
+    {
+     "phrase": "session receipt",
+     "found": true,
+     "snippet": " proving build-time and runtime integrity. 4. A Session Receipt produced at handshake completion, recording the negotiated scope. "
+    },
+    {
+     "phrase": "negotiation",
+     "found": true,
+     "snippet": " 28 May 2026 Expires: 29 November 2026 Agent Trust Negotiation: Capability, Delegation, and Provenance Binding f"
+    }
+   ],
+   "checked_at": "2026-11-30T23:30:48Z"
+  },
+  {
+   "peer": "khera",
+   "request_url": "https://www.ietf.org/archive/id/draft-khera-aurora-00.txt",
+   "final_url": "https://www.ietf.org/archive/id/draft-khera-aurora-00.txt",
+   "status": 200,
+   "bytes": 32382,
+   "our_claim": "硬件 attestation + 作用域化权威委托",
+   "phrases_total": 2,
+   "phrases_found": 2,
+   "unsupported_phrases": [],
+   "hits": [
+    {
+     "phrase": "attestation",
+     "found": true,
+     "snippet": " Agent Unification, Runtime, and Operational Responsibility Attestation (AURORA) draft-khera-"
+    },
+    {
+     "phrase": "scope",
+     "found": true,
+     "snippet": " is that an agent should be able to prove its authority, scope, and runtime integrity. Existing agent protocols enable communication syntax and"
+    }
+   ],
+   "checked_at": "2026-11-30T23:30:49Z"
+  },
+  {
+   "peer": "duda",
+   "request_url": "https://www.ietf.org/archive/id/draft-duda-agent-id-framework-00.html",
+   "final_url": "https://www.ietf.org/archive/id/draft-duda-agent-id-framework-00.html",
+   "status": 200,
+   "bytes": 146558,
+   "our_claim": "自证身份 + 信任元数据可变存储",
+   "phrases_total": 2,
+   "phrases_found": 2,
+   "unsupported_phrases": [],
+   "hits": [
+    {
+     "phrase": "metadata",
+     "found": true,
+     "snippet": " infrastructures for managing AI agent identities and trust metadata. \" name=\"description\"> <meta content=\"xml2rfc 3.34.0\" name=\"generator\"> <met"
+    },
+    {
+     "phrase": "identity",
+     "found": true,
+     "snippet": "\"initial-scale=1.0\" name=\"viewport\"> <title>Self-Certifying Identity and Capability-Based Delegation for Autonomous AI Agents</title> <meta content=\"A"
+    }
+   ],
+   "checked_at": "2026-11-30T23:30:51Z"
+  },
+  {
+   "peer": "cui",
+   "request_url": "https://www.ietf.org/archive/id/draft-cui-dmsc-agent-cdi-00.txt",
+   "final_url": "https://www.ietf.org/archive/id/draft-cui-dmsc-agent-cdi-00.txt",
+   "status": 200,
+   "bytes": 62602,
+   "our_claim": "四层信任（域→Agent→任务→可撤销）",
+   "phrases_total": 2,
+   "phrases_found": 2,
+   "unsupported_phrases": [],
+   "hits": [
+    {
+     "phrase": "revocation",
+     "found": true,
+     "snippet": "e chain of credentials from root authorities. * *Revocation Checking*: Continuously check credential revocation status. Cui "
+    },
+    {
+     "phrase": "domain",
+     "found": true,
+     "snippet": " 11 February 2026 Expires: 15 August 2026 Cross-Domain Interoperability Framework for AI Agent Collaboration draft-c"
+    }
+   ],
+   "checked_at": "2026-11-30T23:30:52Z"
+  },
+  {
+   "peer": "das",
+   "request_url": "https://datatracker.ietf.org/doc/draft-das-causal-semantic-handoff-diagnostics/",
+   "final_url": "https://datatracker.ietf.org/doc/draft-das-causal-semantic-handoff-diagnostics/",
+   "status": 200,
+   "bytes": 219386,
+   "our_claim": "语义漂移诊断 + 弃权术语",
+   "phrases_total": 3,
+   "phrases_found": 3,
+   "unsupported_phrases": [],
+   "hits": [
+    {
+     "phrase": "abstention",
+     "found": true,
+     "snippet": " boundary and the first observed divergent boundary. Abstention A finding that the evidence does not support a conclusion. Diagnostic"
+    },
+    {
+     "phrase": "semantic drift",
+     "found": true,
+     "snippet": "al-semantic-handoff-diagnostics-00 - Causal Diagnostics for Semantic Drift in Autonomous Agent Communications: Counterfactual Testing, Source-Role Sep"
+    },
+    {
+     "phrase": "diagnos",
+     "found": true,
+     "snippet": " draft-das-causal-semantic-handoff-diagnostics-00 - Causal Diagnostics for Semantic Drift in Autonomous Agent Communications:"
+    }
+   ],
+   "checked_at": "2026-11-30T23:30:54Z"
+  },
+  {
+   "peer": "arxiv-2606",
+   "request_url": "https://arxiv.org/html/2606.28733v2",
+   "final_url": "https://arxiv.org/html/2606.28733v2",
+   "status": 200,
+   "bytes": 531006,
+   "our_claim": "Agent 何时该停手（行为层弃权）",
+   "phrases_total": 2,
+   "phrases_found": 2,
+   "unsupported_phrases": [],
+   "hits": [
+    {
+     "phrase": "abstain",
+     "found": true,
+     "snippet": "s=\"ltx_ref\"><span class=\"ltx_text ltx_ref_title\">Failure to abstain from GPT-5.4-mini</span></a></li> </ol></li> </ol></li> <li class=\"ltx_tocentry lt"
+    },
+    {
+     "phrase": "calibrat",
+     "found": true,
+     "snippet": "nd: know when to trust gui grounding models via uncertainty calibration</span>. </span> <span class=\"ltx_bibblock\"><span class=\"ltx_text ltx_bib_journ"
+    }
+   ],
+   "checked_at": "2026-11-30T23:30:56Z"
+  },
+  {
+   "peer": "arxiv-2609",
+   "request_url": "https://arxiv.org/abs/2609.27814v1",
+   "final_url": "https://arxiv.org/abs/2609.27814v1",
+   "status": 200,
+   "bytes": 43865,
+   "our_claim": "Calibrated Trust Gate：conformal risk control",
+   "phrases_total": 3,
+   "phrases_found": 3,
+   "unsupported_phrases": [],
+   "hits": [
+    {
+     "phrase": "conformal",
+     "found": true,
+     "snippet": "accept/reject decisions with a trust score, thresholded via conformal risk control for a distribution-free bound on the false-accept rate. We evaluate"
+    },
+    {
+     "phrase": "calibrat",
+     "found": true,
+     "snippet": "vidual failures degrade rather than crash the system; and a Calibrated Trust Gate that replaces categorical accept/reject decisions with a trust score"
+    },
+    {
+     "phrase": "trust gate",
+     "found": true,
+     "snippet": "ures degrade rather than crash the system; and a Calibrated Trust Gate that replaces categorical accept/reject decisions with a trust score, threshold"
+    }
+   ],
+   "checked_at": "2026-11-30T23:30:57Z"
+  }
+ ]
+}

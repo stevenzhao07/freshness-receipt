@@ -1,0 +1,40 @@
+{
+  "what": "Evidence files that no tool opens and no page cites. Each row says what the file is and what consumes or supersedes it, so a reader can go to that consumer instead of trusting an uncited record. Files that are read by a tool or cited in a page must not be listed here (that would be a stale row).",
+  "roles": [
+    {
+      "file": "live_log.txt",
+      "kind": "raw-input",
+      "note": "Raw stdout of external model A (DeepSeek-V3) over the 47 cases; the counted version is evidence/20261201T070857_aggregate.json, which README and CLAIMS cite. Kept unedited as the raw record."
+    },
+    {
+      "file": "live_qwen.txt",
+      "kind": "raw-input",
+      "note": "Raw stdout of external model B (Qwen2.5-72B) over the same 47 cases; the counted version is evidence/20261201T071720_qwen_aggregate.json. Neither file is a third-party receipt."
+    },
+    {
+      "file": "_node_fixtures.json",
+      "kind": "outside-tool",
+      "note": "Inputs handed to the second (Node) implementation, which ran outside this repository; its 47 answers are frozen as evidence/node_verdicts.json, which the build does read."
+    },
+    {
+      "file": "_node_profile.json",
+      "kind": "outside-tool",
+      "note": "The profile case set those Node inputs were generated from; same outside run, same frozen output evidence/node_verdicts.json."
+    },
+    {
+      "file": "_dryrun_rows.json",
+      "kind": "outside-tool",
+      "note": "Intermediate rows of the same outside run, kept for reproducibility of the 47 verdicts; not a claim, not read by the build."
+    },
+    {
+      "file": "cross_os_selfcheck_20261201.json",
+      "kind": "superseded",
+      "note": "Superseded by evidence/pinned_cross_os_20261202.json, which is repinned on every change and is read by check_evidence.py. This older record states hash counts from the previous tree and must not be quoted as current."
+    },
+    {
+      "file": "cross_os_selfcheck_20261202.json",
+      "kind": "superseded",
+      "note": "Also superseded by evidence/pinned_cross_os_20261202.json. It carries an old 'hashes: 87 checked' line from an earlier tree; the current number is whatever check_sums prints, not what this file says."
+    }
+  ]
+}

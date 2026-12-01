@@ -1,0 +1,227 @@
+{
+  "$comment": "Semantic registry for the 21 verdict words of the freshness receipt. One word = one meaning. A word may be translated into another vocabulary only inside its own family. Nothing may be translated into FRESH_VALID unless it already is FRESH_VALID: that is the anti-inflation rule this file exists to enforce.",
+  "schema": "uibc.revocation_freshness/v5",
+  "families": {
+    "PASS": "the receipt is usable now and nothing in it is contradicted",
+    "REFUSE": "a check failed; the receipt must not be acted on",
+    "DEFER": "nothing failed, but the evidence is insufficient or untimed; the decision is not available"
+  },
+  "entries": [
+    {
+      "code": "RF-01",
+      "verdict": "FRESH_VALID",
+      "family": "PASS",
+      "definition": "Signature verified, key status is live at the stated check time, and the whole evidence chain is anchored before the decision.",
+      "trigger": "all checks pass",
+      "counterexample": "the same receipt with a check time one second before the evidence anchor is RF-08, not RF-01",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-01-fresh-valid.md"
+    },
+    {
+      "code": "RF-02",
+      "verdict": "STALE_KEY_STATUS",
+      "family": "REFUSE",
+      "definition": "A key status was supplied, but it is older than the staleness cap the receipt pins.",
+      "trigger": "now - checkedAt > maxStalenessSeconds",
+      "counterexample": "a status inside the cap but with an evidence digest that does not match is RF-12",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-02-stale-key-status.md"
+    },
+    {
+      "code": "RF-03",
+      "verdict": "REVOKED",
+      "family": "REFUSE",
+      "definition": "The key status says revoked, compromised or expired.",
+      "trigger": "status in {revoked, compromised, expired}",
+      "counterexample": "status 'suspended' is a hold, not a revocation: RF-05",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-03-revoked.md"
+    },
+    {
+      "code": "RF-04",
+      "verdict": "INDETERMINATE_UNKNOWN_STATUS",
+      "family": "DEFER",
+      "definition": "The status field says 'unknown'. This is a statement about our knowledge, not a statement about the key.",
+      "trigger": "status == unknown",
+      "counterexample": "an absent status field is RF-06, not RF-04",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-04-indeterminate-unknown-status.md"
+    },
+    {
+      "code": "RF-05",
+      "verdict": "INDETERMINATE_SUSPENDED",
+      "family": "DEFER",
+      "definition": "The key is suspended. Neither live nor revoked; acting is the caller's risk decision.",
+      "trigger": "status == suspended",
+      "counterexample": "no status at all is RF-06",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-05-indeterminate-suspended.md"
+    },
+    {
+      "code": "RF-06",
+      "verdict": "INDETERMINATE_NO_KEY_STATUS",
+      "family": "DEFER",
+      "definition": "No key status was supplied or resolvable.",
+      "trigger": "status missing",
+      "counterexample": "a supplied but unparseable status is RF-16",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-06-indeterminate-no-key-status.md"
+    },
+    {
+      "code": "RF-07",
+      "verdict": "INDETERMINATE_FUTURE_ANCHOR",
+      "family": "DEFER",
+      "definition": "The evidence anchor is timestamped after the moment it was used to decide, so the ordering cannot be trusted.",
+      "trigger": "anchor time > decision time",
+      "counterexample": "anchor before observation but after the check is RF-11",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-07-indeterminate-future-anchor.md"
+    },
+    {
+      "code": "RF-08",
+      "verdict": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+      "family": "DEFER",
+      "definition": "The evidence exists but is not anchored before the check time; anchoring later does not retroactively validate a past decision.",
+      "trigger": "anchor time > checkedAt",
+      "counterexample": "re-anchoring the same bytes today does not move this to RF-01",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-08-indeterminate-evidence-not-anchored-before-check.md"
+    },
+    {
+      "code": "RF-09",
+      "verdict": "INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY",
+      "family": "DEFER",
+      "definition": "The observation is older than the freshness window the receipt pins.",
+      "trigger": "checkedAt - observedAt < skew",
+      "counterexample": "observation newer than the check is RF-10",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-09-indeterminate-evidence-observed-too-early.md"
+    },
+    {
+      "code": "RF-10",
+      "verdict": "INDETERMINATE_EVIDENCE_OBSERVED_AFTER_CHECK",
+      "family": "DEFER",
+      "definition": "The observation happened after the check it is supposed to justify.",
+      "trigger": "observedAt > checkedAt",
+      "counterexample": "an observation before the anchor is RF-11",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-10-indeterminate-evidence-observed-after-check.md"
+    },
+    {
+      "code": "RF-11",
+      "verdict": "INDETERMINATE_EVIDENCE_ANCHOR_BEFORE_OBSERVATION",
+      "family": "DEFER",
+      "definition": "The anchor predates the observation it claims to cover: the anchored bytes cannot contain what was observed.",
+      "trigger": "anchor time < observedAt",
+      "counterexample": "anchor after the check is RF-08",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-11-indeterminate-evidence-anchor-before-observation.md"
+    },
+    {
+      "code": "RF-12",
+      "verdict": "REJECTED_EVIDENCE_MISMATCH",
+      "family": "REFUSE",
+      "definition": "The evidence digest in the receipt does not match the evidence supplied.",
+      "trigger": "sha256(evidence) != evidenceDigest",
+      "counterexample": "a digest that matches but is not anchored is RF-08",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-12-rejected-evidence-mismatch.md"
+    },
+    {
+      "code": "RF-13",
+      "verdict": "REJECTED_KEY_ID_MISMATCH",
+      "family": "REFUSE",
+      "definition": "The signing key is not the key the receipt is about, or is not authorised by the issuer list.",
+      "trigger": "keyId != subjectKeyId, or issuer not in key.issuers",
+      "counterexample": "an authorised key with a broken signature is RF-15",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-13-rejected-key-id-mismatch.md"
+    },
+    {
+      "code": "RF-14",
+      "verdict": "REJECTED_UNSIGNED_FIELD",
+      "family": "REFUSE",
+      "definition": "A field used in the decision is outside the signed payload, so it can be edited without breaking the signature.",
+      "trigger": "decided field not covered by signature",
+      "counterexample": "a field inside the payload with a bad signature is RF-15",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-14-rejected-unsigned-field.md"
+    },
+    {
+      "code": "RF-15",
+      "verdict": "REJECTED_BAD_SIGNATURE",
+      "family": "REFUSE",
+      "definition": "The signature does not verify over the canonical payload.",
+      "trigger": "verify(payload, sig) == false",
+      "counterexample": "a key id mismatch is RF-13 even if the MAC happens to verify",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-15-rejected-bad-signature.md"
+    },
+    {
+      "code": "RF-16",
+      "verdict": "REJECTED_MALFORMED",
+      "family": "REFUSE",
+      "definition": "Structural violation: missing required field, extra field, float where an integer is required, or an unparseable timestamp.",
+      "trigger": "schema/structure check fails",
+      "counterexample": "a well-formed receipt naming a ruleset we do not have is RF-17",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-16-rejected-malformed.md"
+    },
+    {
+      "code": "RF-17",
+      "verdict": "REJECTED_UNKNOWN_RULESET",
+      "family": "REFUSE",
+      "definition": "The receipt names a rule version or rule digest we do not hold; we cannot judge rules we cannot see.",
+      "trigger": "ruleVersion/ruleDigest not in registry",
+      "counterexample": "a missing rules object is RF-16",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-17-rejected-unknown-ruleset.md"
+    },
+    {
+      "code": "RF-18",
+      "verdict": "INDETERMINATE_EVIDENCE_NOT_SUPPLIED",
+      "family": "DEFER",
+      "definition": "No evidence bytes were supplied, so the digest cannot be checked at all.",
+      "trigger": "evidence == null",
+      "counterexample": "evidence supplied but mismatching is RF-12",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-18-indeterminate-evidence-not-supplied.md"
+    },
+    {
+      "code": "RF-19",
+      "verdict": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+      "family": "DEFER",
+      "definition": "This receipt supersedes another one whose bytes are not available, so the chain cannot be closed.",
+      "trigger": "supersedes set, parent missing",
+      "counterexample": "parent present and valid does not by itself make the child RF-01",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-19-indeterminate-supersession-unverified.md"
+    },
+    {
+      "code": "RF-20",
+      "verdict": "REJECTED_UNSUPPORTED_SCHEMA",
+      "family": "REFUSE",
+      "definition": "The schema identifier is not one we implement.",
+      "trigger": "schema not in SCHEMA_ALIASES",
+      "counterexample": "the aliased spelling freshness_receipt/v5 is accepted, not rejected",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-20-rejected-unsupported-schema.md"
+    },
+    {
+      "code": "RF-21",
+      "verdict": "REJECTED_UNSUPPORTED_ALGORITHM",
+      "family": "REFUSE",
+      "definition": "The named algorithm is not in the allowed set.",
+      "trigger": "alg not in {HMAC-SHA256, ED25519}",
+      "counterexample": "an allowed alg with a malformed key is RF-16",
+      "equivalents": [],
+      "term_url": "https://github.com/stevenzhao07/freshness-receipt/blob/main/docs/terms/RF-21-rejected-unsupported-algorithm.md"
+    }
+  ],
+  "translation_rules": [
+    "A verdict may map to a word in another vocabulary only if that word carries the same family (PASS/REFUSE/DEFER).",
+    "Nothing may map to FRESH_VALID or to any word that a relying party treats as 'usable now' unless the source verdict is FRESH_VALID.",
+    "DEFER must never be rendered as PASS, and REFUSE must never be rendered as DEFER, when the receiving system's DEFER path is softer than its REFUSE path.",
+    "If no faithful word exists in the target vocabulary, keep the original word and say so. Do not round up."
+  ]
+}

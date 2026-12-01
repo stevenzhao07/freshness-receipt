@@ -1,0 +1,40 @@
+{
+  "what": "Every tool in tools/ must belong to the build. This ledger is only for the ones that are deliberately not run by the entry command: generators whose output is frozen elsewhere, libraries that other tools import (those are detected, not declared here), and the entry point itself. A row states what the tool produces and where that output is frozen, so a reader can go and check the output rather than take the script on faith.",
+  "roles": [
+    {
+      "tool": "verify_all.py",
+      "role": "entry",
+      "reason": "The entry command itself: it runs the other steps, so it is never a step inside itself."
+    },
+    {
+      "tool": "abstention_counts.py",
+      "role": "generator",
+      "reason": "Produces the four-cell A/B/C/D table quoted in README.md; its output is frozen in evidence/abstention_counts_20261201.json and is not recomputed on every run because it consumes the two external model aggregates."
+    },
+    {
+      "tool": "fork_v6.py",
+      "role": "generator",
+      "reason": "Derives the v6 draft rule set from rf-4; output frozen as reference/RULESET_v6.json and covered by run_traps_v6.py and mutate_v6.py."
+    },
+    {
+      "tool": "make_v6_corpus.py",
+      "role": "generator",
+      "reason": "Builds corpus/traps_v6.json from the v5 traps with the anchor moved into the signed core; output frozen and executed by run_traps_v6.py."
+    },
+    {
+      "tool": "gen_action_policy.py",
+      "role": "generator",
+      "reason": "Emits corpus/action_policy.json; that file is read and checked by check_policy.py on every run, so the frozen output is executed even though the generator is not."
+    },
+    {
+      "tool": "gen_equivalence.py",
+      "role": "generator",
+      "reason": "Emits corpus/equivalence.json from the semantic registry; the frozen file is checked by check_translation.py and check_registry.py on every run."
+    },
+    {
+      "tool": "gen_terms.py",
+      "role": "generator",
+      "reason": "Emits docs/terms/*.md and the term URLs referenced by corpus/semantic_registry.json; both outputs are checked by check_registry.py and reachability.py on every run."
+    }
+  ]
+}

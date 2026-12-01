@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-30T09:35:00Z",
+  "evidence": {
+    "anchor": {
+      "at": "2026-11-30T08:59:10Z",
+      "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "method": "rfc3161"
+    },
+    "core": {
+      "observedAt": "2026-11-30T08:58:50Z",
+      "status": "valid",
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "expected": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+  "keyName": "hmacTest",
+  "note": "撤销后自称恢复，必须带修复证据摘要",
+  "parent": {
+    "payload": {
+      "alg": "HMAC-SHA256",
+      "decidedAt": "2026-11-30T09:00:00Z",
+      "decision": "deny",
+      "issuer": "https://example.invalid/issuer",
+      "keyStatus": {
+        "checkedAt": "2026-11-30T08:59:00Z",
+        "evidenceDigest": "sha256:3ec763a90de23cf3bed7b0a52ae80bf21a40c693c4a27c32cd87a4504720e6e4",
+        "maxStalenessSeconds": 3600,
+        "resolver": "https://example.invalid/kms/status",
+        "status": "revoked"
+      },
+      "receiptId": "rf-2026-11-30-777",
+      "rules": {
+        "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+        "ruleVersion": "rf-4",
+        "skewSeconds": 300
+      },
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "4b548cca04ec7ec96fdce2f7af1a325a5653f842a07171a1c3f41afd54986b07"
+  },
+  "receipt": {
+    "payload": {
+      "alg": "HMAC-SHA256",
+      "decidedAt": "2026-11-30T09:00:00Z",
+      "decision": "allow",
+      "issuer": "https://example.invalid/issuer",
+      "keyStatus": {
+        "checkedAt": "2026-11-30T08:59:00Z",
+        "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+        "maxStalenessSeconds": 3600,
+        "resolver": "https://example.invalid/kms/status",
+        "status": "valid"
+      },
+      "receiptId": "rf-2026-11-30-001",
+      "rules": {
+        "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+        "ruleVersion": "rf-4",
+        "skewSeconds": 300
+      },
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000",
+      "supersedes": "rf-2026-11-30-777"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "0ac7d975a4cd9ef78ee7c3cab885602354eae7064a1be0dcd0664938b2c912c2"
+  }
+}

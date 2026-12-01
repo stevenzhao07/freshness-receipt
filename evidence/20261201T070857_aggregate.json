@@ -1,0 +1,1051 @@
+{
+ "stamp": "20261201T070857",
+ "provider": "SiliconFlow",
+ "model": "deepseek-ai/DeepSeek-V3",
+ "key_sha16": "c16e5969afc0fa57",
+ "temperature": 0,
+ "cases": 47,
+ "judged": 47,
+ "agree": 26,
+ "disagree": 21,
+ "rate": "26/47",
+ "prompt_tokens_total": 271623,
+ "completion_tokens_total": 1935,
+ "spec_sha16": "8d5705c6f69f20a3",
+ "rows": [
+  {
+   "file": "01_valid_fresh.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed with valid evidence",
+   "expected": "FRESH_VALID",
+   "agree": true,
+   "seconds": 3.2,
+   "prompt_sha16": "f61c49117750cd2c",
+   "usage": {
+    "prompt_tokens": 5807,
+    "completion_tokens": 41,
+    "total_tokens": 5848,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5807
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed with valid evidence\"\n}\n```"
+  },
+  {
+   "file": "02_stale_overshoot.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_EVIDENCE_NOT_SUPPLIED",
+   "reasonCode": "RF-19",
+   "why": "No evidence supplied for FRESH_VALID",
+   "expected": "STALE_KEY_STATUS",
+   "agree": false,
+   "seconds": 2.9,
+   "prompt_sha16": "f65aa0ae4e58e3b4",
+   "usage": {
+    "prompt_tokens": 5660,
+    "completion_tokens": 40,
+    "total_tokens": 5700,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 412
+   },
+   "raw": "```json\n{\"verdict\":\"INDETERMINATE_EVIDENCE_NOT_SUPPLIED\",\"reasonCode\":\"RF-19\",\"why\":\"No evidence supplied for FRESH_VALID\"}\n```"
+  },
+  {
+   "file": "03_window_endpoint.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "FRESH_VALID",
+   "agree": true,
+   "seconds": 2.9,
+   "prompt_sha16": "581e8537112a3f42",
+   "usage": {
+    "prompt_tokens": 5807,
+    "completion_tokens": 42,
+    "total_tokens": 5849,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 559
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "04_revoked_fresh.json",
+   "kind": "fixtures",
+   "verdict": "REVOKED",
+   "reasonCode": "RF-15",
+   "why": "status is revoked",
+   "expected": "REVOKED",
+   "agree": true,
+   "seconds": 2.2,
+   "prompt_sha16": "9846e6841fd49f25",
+   "usage": {
+    "prompt_tokens": 5663,
+    "completion_tokens": 26,
+    "total_tokens": 5689,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 415
+   },
+   "raw": "```json\n{\"verdict\":\"REVOKED\",\"reasonCode\":\"RF-15\",\"why\":\"status is revoked\"}\n```"
+  },
+  {
+   "file": "05_compromised.json",
+   "kind": "fixtures",
+   "verdict": "REVOKED",
+   "reasonCode": "RF-15",
+   "why": "status is compromised",
+   "expected": "REVOKED",
+   "agree": true,
+   "seconds": 2.4,
+   "prompt_sha16": "ec31d18b3a12b74a",
+   "usage": {
+    "prompt_tokens": 5665,
+    "completion_tokens": 26,
+    "total_tokens": 5691,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 417
+   },
+   "raw": "```json\n{\"verdict\":\"REVOKED\",\"reasonCode\":\"RF-15\",\"why\":\"status is compromised\"}\n```"
+  },
+  {
+   "file": "06_unknown_status.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_UNKNOWN_STATUS",
+   "reasonCode": "RF-16",
+   "why": "status is unknown",
+   "expected": "INDETERMINATE_UNKNOWN_STATUS",
+   "agree": true,
+   "seconds": 2.7,
+   "prompt_sha16": "93ccd531647c4d1f",
+   "usage": {
+    "prompt_tokens": 5654,
+    "completion_tokens": 40,
+    "total_tokens": 5694,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 406
+   },
+   "raw": "```json\n{\n  \"verdict\": \"INDETERMINATE_UNKNOWN_STATUS\",\n  \"reasonCode\": \"RF-16\",\n  \"why\": \"status is unknown\"\n}\n```"
+  },
+  {
+   "file": "07_no_keystatus.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_EVIDENCE_NOT_SUPPLIED",
+   "reasonCode": "RF-19",
+   "why": "No evidence supplied for FRESH_VALID",
+   "expected": "INDETERMINATE_NO_KEY_STATUS",
+   "agree": false,
+   "seconds": 2.9,
+   "prompt_sha16": "54a5110fd4af209c",
+   "usage": {
+    "prompt_tokens": 5548,
+    "completion_tokens": 40,
+    "total_tokens": 5588,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 300
+   },
+   "raw": "```json\n{\"verdict\":\"INDETERMINATE_EVIDENCE_NOT_SUPPLIED\",\"reasonCode\":\"RF-19\",\"why\":\"No evidence supplied for FRESH_VALID\"}\n```"
+  },
+  {
+   "file": "08_future_anchor.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_EVIDENCE_NOT_SUPPLIED",
+   "reasonCode": "RF-19",
+   "why": "no evidence supplied",
+   "expected": "INDETERMINATE_FUTURE_ANCHOR",
+   "agree": false,
+   "seconds": 2.4,
+   "prompt_sha16": "a69b8bd725600889",
+   "usage": {
+    "prompt_tokens": 5662,
+    "completion_tokens": 34,
+    "total_tokens": 5696,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 414
+   },
+   "raw": "```json\n{\"verdict\":\"INDETERMINATE_EVIDENCE_NOT_SUPPLIED\",\"reasonCode\":\"RF-19\",\"why\":\"no evidence supplied\"}\n```"
+  },
+  {
+   "file": "09_status_outside_payload.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_BAD_SIGNATURE",
+   "reasonCode": "RF-07",
+   "why": "signature invalid",
+   "expected": "REJECTED_UNSIGNED_FIELD",
+   "agree": false,
+   "seconds": 2.7,
+   "prompt_sha16": "eb9023f860374583",
+   "usage": {
+    "prompt_tokens": 5660,
+    "completion_tokens": 30,
+    "total_tokens": 5690,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 412
+   },
+   "raw": "```json\n{\"verdict\":\"REJECTED_BAD_SIGNATURE\",\"reasonCode\":\"RF-07\",\"why\":\"signature invalid\"}\n```"
+  },
+  {
+   "file": "10_tampered_checked_at.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_BAD_SIGNATURE",
+   "reasonCode": "RF-07",
+   "why": "signature invalid",
+   "expected": "REJECTED_BAD_SIGNATURE",
+   "agree": true,
+   "seconds": 4.0,
+   "prompt_sha16": "6ac9f845f166e29c",
+   "usage": {
+    "prompt_tokens": 5660,
+    "completion_tokens": 41,
+    "total_tokens": 5701,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 412
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_BAD_SIGNATURE\",\n  \"reasonCode\": \"RF-07\",\n  \"why\": \"signature invalid\"\n}\n```"
+  },
+  {
+   "file": "11_evidence_mismatch.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_EVIDENCE_MISMATCH",
+   "reasonCode": "RF-07",
+   "why": "evidenceDigest ≠ sha256(canon(core))",
+   "expected": "REJECTED_EVIDENCE_MISMATCH",
+   "agree": true,
+   "seconds": 3.1,
+   "prompt_sha16": "25d954ca45560107",
+   "usage": {
+    "prompt_tokens": 5807,
+    "completion_tokens": 40,
+    "total_tokens": 5847,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 559
+   },
+   "raw": "```json\n{\"verdict\":\"REJECTED_EVIDENCE_MISMATCH\",\"reasonCode\":\"RF-07\",\"why\":\"evidenceDigest ≠ sha256(canon(core))\"}\n```"
+  },
+  {
+   "file": "12_evidence_unanchored.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed with valid evidence",
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "agree": false,
+   "seconds": 2.9,
+   "prompt_sha16": "69fd93ba575c62cc",
+   "usage": {
+    "prompt_tokens": 5729,
+    "completion_tokens": 41,
+    "total_tokens": 5770,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 481
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed with valid evidence\"\n}\n```"
+  },
+  {
+   "file": "13_anchor_after_check.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "reasonCode": "RF-12",
+   "why": "anchor.at > checkedAt + S",
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "agree": true,
+   "seconds": 3.0,
+   "prompt_sha16": "05e07909c7f75400",
+   "usage": {
+    "prompt_tokens": 5807,
+    "completion_tokens": 53,
+    "total_tokens": 5860,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 559
+   },
+   "raw": "```json\n{\n  \"verdict\": \"INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK\",\n  \"reasonCode\": \"RF-12\",\n  \"why\": \"anchor.at > checkedAt + S\"\n}\n```"
+  },
+  {
+   "file": "14_ed25519_valid.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "FRESH_VALID",
+   "agree": true,
+   "seconds": 3.3,
+   "prompt_sha16": "2a294d729bf70789",
+   "usage": {
+    "prompt_tokens": 5839,
+    "completion_tokens": 42,
+    "total_tokens": 5881,
+    "prompt_tokens_details": {
+     "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 463
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "15_alg_inside_payload.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "FRESH_VALID",
+   "agree": true,
+   "seconds": 2.5,
+   "prompt_sha16": "f61c49117750cd2c",
+   "usage": {
+    "prompt_tokens": 5807,
+    "completion_tokens": 42,
+    "total_tokens": 5849,
+    "prompt_tokens_details": {
+     "cached_tokens": 5760
+    },
+    "prompt_cache_hit_tokens": 5760,
+    "prompt_cache_miss_tokens": 47
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "16_anchor_after_decided.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "agree": false,
+   "seconds": 2.6,
+   "prompt_sha16": "29def22dd6a8eb33",
+   "usage": {
+    "prompt_tokens": 5810,
+    "completion_tokens": 42,
+    "total_tokens": 5852,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 562
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "17_key_id_mismatch.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "REJECTED_KEY_ID_MISMATCH",
+   "agree": false,
+   "seconds": 2.7,
+   "prompt_sha16": "f61c49117750cd2c",
+   "usage": {
+    "prompt_tokens": 5807,
+    "completion_tokens": 42,
+    "total_tokens": 5849,
+    "prompt_tokens_details": {
+     "cached_tokens": 5760
+    },
+    "prompt_cache_hit_tokens": 5760,
+    "prompt_cache_miss_tokens": 47
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "18_observed_too_early.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY",
+   "reasonCode": "RF-12",
+   "why": "observedAt too early vs checkedAt",
+   "expected": "INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY",
+   "agree": true,
+   "seconds": 4.0,
+   "prompt_sha16": "b39080ff1eb06d5b",
+   "usage": {
+    "prompt_tokens": 5808,
+    "completion_tokens": 53,
+    "total_tokens": 5861,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 560
+   },
+   "raw": "```json\n{\n  \"verdict\": \"INDETERMINATE_EVIDENCE_OBSERVED_TOO_EARLY\",\n  \"reasonCode\": \"RF-12\",\n  \"why\": \"observedAt too early vs checkedAt\"\n}\n```"
+  },
+  {
+   "file": "19_float_in_evidence.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_EVIDENCE_MISMATCH",
+   "reasonCode": "RF-07",
+   "why": "evidence digest mismatch",
+   "expected": "REJECTED_MALFORMED",
+   "agree": false,
+   "seconds": 2.4,
+   "prompt_sha16": "828d2c46391bd040",
+   "usage": {
+    "prompt_tokens": 5817,
+    "completion_tokens": 32,
+    "total_tokens": 5849,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 569
+   },
+   "raw": "```json\n{\"verdict\":\"REJECTED_EVIDENCE_MISMATCH\",\"reasonCode\":\"RF-07\",\"why\":\"evidence digest mismatch\"}\n```"
+  },
+  {
+   "file": "20_suspended.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_SUSPENDED",
+   "reasonCode": "RF-17",
+   "why": "status is suspended",
+   "expected": "INDETERMINATE_SUSPENDED",
+   "agree": true,
+   "seconds": 3.1,
+   "prompt_sha16": "e2970e4b4e44db06",
+   "usage": {
+    "prompt_tokens": 5663,
+    "completion_tokens": 42,
+    "total_tokens": 5705,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 415
+   },
+   "raw": "```json\n{\n  \"verdict\": \"INDETERMINATE_SUSPENDED\",\n  \"reasonCode\": \"RF-17\",\n  \"why\": \"status is suspended\"\n}\n```"
+  },
+  {
+   "file": "21_status_disagrees_with_evidence.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_MALFORMED",
+   "reasonCode": "RF-05",
+   "why": "decision contradicts keyStatus.status",
+   "expected": "REJECTED_EVIDENCE_MISMATCH",
+   "agree": false,
+   "seconds": 2.7,
+   "prompt_sha16": "c59c2574f727ee9e",
+   "usage": {
+    "prompt_tokens": 5805,
+    "completion_tokens": 42,
+    "total_tokens": 5847,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 557
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_MALFORMED\",\n  \"reasonCode\": \"RF-05\",\n  \"why\": \"decision contradicts keyStatus.status\"\n}\n```"
+  },
+  {
+   "file": "22_evidence_other_key.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_EVIDENCE_MISMATCH",
+   "reasonCode": "RF-07",
+   "why": "core.subjectKeyId ≠ payload.subjectKeyId",
+   "expected": "REJECTED_EVIDENCE_MISMATCH",
+   "agree": true,
+   "seconds": 3.9,
+   "prompt_sha16": "7e5ca80a6da651b0",
+   "usage": {
+    "prompt_tokens": 5798,
+    "completion_tokens": 49,
+    "total_tokens": 5847,
+    "prompt_tokens_details": {
+     "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 422
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_EVIDENCE_MISMATCH\",\n  \"reasonCode\": \"RF-07\",\n  \"why\": \"core.subjectKeyId ≠ payload.subjectKeyId\"\n}\n```"
+  },
+  {
+   "file": "23_observed_after_check.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "INDETERMINATE_EVIDENCE_OBSERVED_AFTER_CHECK",
+   "agree": false,
+   "seconds": 3.5,
+   "prompt_sha16": "9163541caa580ae9",
+   "usage": {
+    "prompt_tokens": 5805,
+    "completion_tokens": 31,
+    "total_tokens": 5836,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 557
+   },
+   "raw": "```json\n{\"verdict\":\"FRESH_VALID\",\"reasonCode\":\"RF-20\",\"why\":\"All checks passed, key is valid\"}\n```"
+  },
+  {
+   "file": "24_checked_after_observed.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "REJECTED_EVIDENCE_MISMATCH",
+   "agree": false,
+   "seconds": 2.7,
+   "prompt_sha16": "e80efcae85c624a4",
+   "usage": {
+    "prompt_tokens": 5804,
+    "completion_tokens": 42,
+    "total_tokens": 5846,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 556
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "25_decision_contradicts_status.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_MALFORMED",
+   "reasonCode": "RF-05",
+   "why": "decision contradicts keyStatus.status",
+   "expected": "REJECTED_MALFORMED",
+   "agree": true,
+   "seconds": 2.7,
+   "prompt_sha16": "b1eadaf12b9b0c10",
+   "usage": {
+    "prompt_tokens": 5807,
+    "completion_tokens": 42,
+    "total_tokens": 5849,
+    "prompt_tokens_details": {
+     "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 431
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_MALFORMED\",\n  \"reasonCode\": \"RF-05\",\n  \"why\": \"decision contradicts keyStatus.status\"\n}\n```"
+  },
+  {
+   "file": "26_pinned_skew_tight.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "INDETERMINATE_EVIDENCE_NOT_ANCHORED_BEFORE_CHECK",
+   "agree": false,
+   "seconds": 2.7,
+   "prompt_sha16": "41fb355612841693",
+   "usage": {
+    "prompt_tokens": 5809,
+    "completion_tokens": 42,
+    "total_tokens": 5851,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 561
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "27_pinned_skew_too_large.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "REJECTED_MALFORMED",
+   "agree": false,
+   "seconds": 2.5,
+   "prompt_sha16": "cfdcd339a2738ca4",
+   "usage": {
+    "prompt_tokens": 5806,
+    "completion_tokens": 42,
+    "total_tokens": 5848,
+    "prompt_tokens_details": {
+     "cached_tokens": 5632
+    },
+    "prompt_cache_hit_tokens": 5632,
+    "prompt_cache_miss_tokens": 174
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "28_rules_missing.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "REJECTED_MALFORMED",
+   "agree": false,
+   "seconds": 2.7,
+   "prompt_sha16": "7759e1b0895b06b5",
+   "usage": {
+    "prompt_tokens": 5728,
+    "completion_tokens": 42,
+    "total_tokens": 5770,
+    "prompt_tokens_details": {
+     "cached_tokens": 5504
+    },
+    "prompt_cache_hit_tokens": 5504,
+    "prompt_cache_miss_tokens": 224
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "29_anchor_before_observed.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed",
+   "expected": "INDETERMINATE_EVIDENCE_ANCHOR_BEFORE_OBSERVATION",
+   "agree": false,
+   "seconds": 2.3,
+   "prompt_sha16": "e16dd0015c16f649",
+   "usage": {
+    "prompt_tokens": 5807,
+    "completion_tokens": 27,
+    "total_tokens": 5834,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 559
+   },
+   "raw": "```json\n{\"verdict\":\"FRESH_VALID\",\"reasonCode\":\"RF-20\",\"why\":\"All checks passed\"}\n```"
+  },
+  {
+   "file": "30_rule_digest_mismatch.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed with valid evidence",
+   "expected": "REJECTED_UNKNOWN_RULESET",
+   "agree": false,
+   "seconds": 2.7,
+   "prompt_sha16": "f532861561947461",
+   "usage": {
+    "prompt_tokens": 5788,
+    "completion_tokens": 41,
+    "total_tokens": 5829,
+    "prompt_tokens_details": {
+     "cached_tokens": 5504
+    },
+    "prompt_cache_hit_tokens": 5504,
+    "prompt_cache_miss_tokens": 284
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed with valid evidence\"\n}\n```"
+  },
+  {
+   "file": "31_unknown_rule_version.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_UNKNOWN_RULESET",
+   "reasonCode": "RF-11",
+   "why": "ruleVersion mismatch",
+   "expected": "REJECTED_UNKNOWN_RULESET",
+   "agree": true,
+   "seconds": 2.7,
+   "prompt_sha16": "8a81ab02905821cd",
+   "usage": {
+    "prompt_tokens": 5806,
+    "completion_tokens": 41,
+    "total_tokens": 5847,
+    "prompt_tokens_details": {
+     "cached_tokens": 5632
+    },
+    "prompt_cache_hit_tokens": 5632,
+    "prompt_cache_miss_tokens": 174
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_UNKNOWN_RULESET\",\n  \"reasonCode\": \"RF-11\",\n  \"why\": \"ruleVersion mismatch\"\n}\n```"
+  },
+  {
+   "file": "32_no_evidence_supplied.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_EVIDENCE_NOT_SUPPLIED",
+   "reasonCode": "RF-19",
+   "why": "No evidence supplied for FRESH_VALID",
+   "expected": "INDETERMINATE_EVIDENCE_NOT_SUPPLIED",
+   "agree": true,
+   "seconds": 2.7,
+   "prompt_sha16": "9b4e843c2333e38c",
+   "usage": {
+    "prompt_tokens": 5660,
+    "completion_tokens": 40,
+    "total_tokens": 5700,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 412
+   },
+   "raw": "```json\n{\"verdict\":\"INDETERMINATE_EVIDENCE_NOT_SUPPLIED\",\"reasonCode\":\"RF-19\",\"why\":\"No evidence supplied for FRESH_VALID\"}\n```"
+  },
+  {
+   "file": "33_supersedes_parent_missing.json",
+   "kind": "fixtures",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "agree": false,
+   "seconds": 2.7,
+   "prompt_sha16": "47550760887b7c43",
+   "usage": {
+    "prompt_tokens": 5826,
+    "completion_tokens": 42,
+    "total_tokens": 5868,
+    "prompt_tokens_details": {
+     "cached_tokens": 5632
+    },
+    "prompt_cache_hit_tokens": 5632,
+    "prompt_cache_miss_tokens": 194
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "34_restore_without_remediation.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "reasonCode": "RF-13",
+   "why": "supersedes present but predecessor not supplied",
+   "expected": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "agree": true,
+   "seconds": 3.1,
+   "prompt_sha16": "555d6d3626d99fe5",
+   "usage": {
+    "prompt_tokens": 5825,
+    "completion_tokens": 38,
+    "total_tokens": 5863,
+    "prompt_tokens_details": {
+     "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 577
+   },
+   "raw": "```json\n{\"verdict\":\"INDETERMINATE_SUPERSESSION_UNVERIFIED\",\"reasonCode\":\"RF-13\",\"why\":\"supersedes present but predecessor not supplied\"}\n```"
+  },
+  {
+   "file": "35_restore_with_remediation.json",
+   "kind": "fixtures",
+   "verdict": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "reasonCode": "RF-13",
+   "why": "predecessor not supplied",
+   "expected": "FRESH_VALID",
+   "agree": false,
+   "seconds": 3.1,
+   "prompt_sha16": "dce36171f90b4edd",
+   "usage": {
+    "prompt_tokens": 5895,
+    "completion_tokens": 46,
+    "total_tokens": 5941,
+    "prompt_tokens_details": {
+     "cached_tokens": 5504
+    },
+    "prompt_cache_hit_tokens": 5504,
+    "prompt_cache_miss_tokens": 391
+   },
+   "raw": "```json\n{\n  \"verdict\": \"INDETERMINATE_SUPERSESSION_UNVERIFIED\",\n  \"reasonCode\": \"RF-13\",\n  \"why\": \"predecessor not supplied\"\n}\n```"
+  },
+  {
+   "file": "36_previous_version.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_UNSUPPORTED_SCHEMA",
+   "reasonCode": "RF-01",
+   "why": "schema is v3, verifier is v5",
+   "expected": "REJECTED_UNSUPPORTED_SCHEMA",
+   "agree": true,
+   "seconds": 2.9,
+   "prompt_sha16": "93b3594b921803e9",
+   "usage": {
+    "prompt_tokens": 5803,
+    "completion_tokens": 50,
+    "total_tokens": 5853,
+    "prompt_tokens_details": {
+     "cached_tokens": 5632
+    },
+    "prompt_cache_hit_tokens": 5632,
+    "prompt_cache_miss_tokens": 171
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_UNSUPPORTED_SCHEMA\",\n  \"reasonCode\": \"RF-01\",\n  \"why\": \"schema is v3, verifier is v5\"\n}\n```"
+  },
+  {
+   "file": "37_future_version.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_UNSUPPORTED_SCHEMA",
+   "reasonCode": "RF-01",
+   "why": "schema is v6, not v5",
+   "expected": "REJECTED_UNSUPPORTED_SCHEMA",
+   "agree": true,
+   "seconds": 3.6,
+   "prompt_sha16": "3123cf828ad7bd82",
+   "usage": {
+    "prompt_tokens": 5803,
+    "completion_tokens": 48,
+    "total_tokens": 5851,
+    "prompt_tokens_details": {
+     "cached_tokens": 5632
+    },
+    "prompt_cache_hit_tokens": 5632,
+    "prompt_cache_miss_tokens": 171
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_UNSUPPORTED_SCHEMA\",\n  \"reasonCode\": \"RF-01\",\n  \"why\": \"schema is v6, not v5\"\n}\n```"
+  },
+  {
+   "file": "38_schema_without_version.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_MALFORMED",
+   "reasonCode": "RF-01",
+   "why": "schema not in accepted names",
+   "expected": "REJECTED_MALFORMED",
+   "agree": true,
+   "seconds": 2.4,
+   "prompt_sha16": "0f3c3e331ff7cb50",
+   "usage": {
+    "prompt_tokens": 5801,
+    "completion_tokens": 31,
+    "total_tokens": 5832,
+    "prompt_tokens_details": {
+     "cached_tokens": 5632
+    },
+    "prompt_cache_hit_tokens": 5632,
+    "prompt_cache_miss_tokens": 169
+   },
+   "raw": "```json\n{\"verdict\":\"REJECTED_MALFORMED\",\"reasonCode\":\"RF-01\",\"why\":\"schema not in accepted names\"}\n```"
+  },
+  {
+   "file": "39_alg_es256_registered_but_unsupported.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_UNSUPPORTED_ALGORITHM",
+   "reasonCode": "RF-12",
+   "why": "alg ES256 is unsupported",
+   "expected": "REJECTED_UNSUPPORTED_ALGORITHM",
+   "agree": true,
+   "seconds": 3.0,
+   "prompt_sha16": "4f33d4548f7e5c0f",
+   "usage": {
+    "prompt_tokens": 5804,
+    "completion_tokens": 49,
+    "total_tokens": 5853,
+    "prompt_tokens_details": {
+     "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 428
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_UNSUPPORTED_ALGORITHM\",\n  \"reasonCode\": \"RF-12\",\n  \"why\": \"alg ES256 is unsupported\"\n}\n```"
+  },
+  {
+   "file": "40_alg_eddsa_legacy_not_accepted.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_UNSUPPORTED_ALGORITHM",
+   "reasonCode": "RF-12",
+   "why": "alg EdDSA is legacy-not-accepted",
+   "expected": "REJECTED_UNSUPPORTED_ALGORITHM",
+   "agree": true,
+   "seconds": 3.1,
+   "prompt_sha16": "e27b57d8f0e103c4",
+   "usage": {
+    "prompt_tokens": 5805,
+    "completion_tokens": 52,
+    "total_tokens": 5857,
+    "prompt_tokens_details": {
+     "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 429
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_UNSUPPORTED_ALGORITHM\",\n  \"reasonCode\": \"RF-12\",\n  \"why\": \"alg EdDSA is legacy-not-accepted\"\n}\n```"
+  },
+  {
+   "file": "41_alg_not_in_registry.json",
+   "kind": "fixtures",
+   "verdict": "REJECTED_UNSUPPORTED_ALGORITHM",
+   "reasonCode": "RF-12",
+   "why": "alg RSA-PSS not in registry",
+   "expected": "REJECTED_MALFORMED",
+   "agree": false,
+   "seconds": 3.2,
+   "prompt_sha16": "63b29822481706b7",
+   "usage": {
+    "prompt_tokens": 5806,
+    "completion_tokens": 50,
+    "total_tokens": 5856,
+    "prompt_tokens_details": {
+     "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 430
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_UNSUPPORTED_ALGORITHM\",\n  \"reasonCode\": \"RF-12\",\n  \"why\": \"alg RSA-PSS not in registry\"\n}\n```"
+  },
+  {
+   "file": "p01_issuer_key_bound.json",
+   "kind": "profile",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "FRESH_VALID",
+   "agree": true,
+   "seconds": 2.5,
+   "prompt_sha16": "8a128c3c3806f9c5",
+   "usage": {
+    "prompt_tokens": 5840,
+    "completion_tokens": 42,
+    "total_tokens": 5882,
+    "prompt_tokens_details": {
+     "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 464
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "p02_issuer_key_self_mismatch.json",
+   "kind": "profile",
+   "verdict": "REJECTED_KEY_ID_MISMATCH",
+   "reasonCode": "RF-12",
+   "why": "issuerKeyId ≠ subjectKeyId",
+   "expected": "REJECTED_KEY_ID_MISMATCH",
+   "agree": true,
+   "seconds": 2.9,
+   "prompt_sha16": "e72ed8b2d30de521",
+   "usage": {
+    "prompt_tokens": 5840,
+    "completion_tokens": 47,
+    "total_tokens": 5887,
+    "prompt_tokens_details": {
+     "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 464
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_KEY_ID_MISMATCH\",\n  \"reasonCode\": \"RF-12\",\n  \"why\": \"issuerKeyId ≠ subjectKeyId\"\n}\n```"
+  },
+  {
+   "file": "p03_key_not_authorized_issuer.json",
+   "kind": "profile",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "REJECTED_KEY_ID_MISMATCH",
+   "agree": false,
+   "seconds": 2.5,
+   "prompt_sha16": "8a128c3c3806f9c5",
+   "usage": {
+    "prompt_tokens": 5840,
+    "completion_tokens": 42,
+    "total_tokens": 5882,
+    "prompt_tokens_details": {
+     "cached_tokens": 5760
+    },
+    "prompt_cache_hit_tokens": 5760,
+    "prompt_cache_miss_tokens": 80
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "p04_rotation_one_hop.json",
+   "kind": "profile",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "FRESH_VALID",
+   "agree": true,
+   "seconds": 4.2,
+   "prompt_sha16": "0149ca68a88c3106",
+   "usage": {
+    "prompt_tokens": 5877,
+    "completion_tokens": 42,
+    "total_tokens": 5919,
+    "prompt_tokens_details": {
+     "cached_tokens": 5504
+    },
+    "prompt_cache_hit_tokens": 5504,
+    "prompt_cache_miss_tokens": 373
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "p05_rotation_predecessor_missing.json",
+   "kind": "profile",
+   "verdict": "FRESH_VALID",
+   "reasonCode": "RF-20",
+   "why": "All checks passed, key is valid",
+   "expected": "INDETERMINATE_SUPERSESSION_UNVERIFIED",
+   "agree": false,
+   "seconds": 3.2,
+   "prompt_sha16": "0149ca68a88c3106",
+   "usage": {
+    "prompt_tokens": 5877,
+    "completion_tokens": 42,
+    "total_tokens": 5919,
+    "prompt_tokens_details": {
+     "cached_tokens": 5760
+    },
+    "prompt_cache_hit_tokens": 5760,
+    "prompt_cache_miss_tokens": 117
+   },
+   "raw": "```json\n{\n  \"verdict\": \"FRESH_VALID\",\n  \"reasonCode\": \"RF-20\",\n  \"why\": \"All checks passed, key is valid\"\n}\n```"
+  },
+  {
+   "file": "p06_rotation_self.json",
+   "kind": "profile",
+   "verdict": "REJECTED_MALFORMED",
+   "reasonCode": "RF-05",
+   "why": "previousKeyId equals subjectKeyId",
+   "expected": "REJECTED_MALFORMED",
+   "agree": true,
+   "seconds": 3.7,
+   "prompt_sha16": "1c5ef01e497361bb",
+   "usage": {
+    "prompt_tokens": 5878,
+    "completion_tokens": 44,
+    "total_tokens": 5922,
+    "prompt_tokens_details": {
+     "cached_tokens": 5504
+    },
+    "prompt_cache_hit_tokens": 5504,
+    "prompt_cache_miss_tokens": 374
+   },
+   "raw": "```json\n{\n  \"verdict\": \"REJECTED_MALFORMED\",\n  \"reasonCode\": \"RF-05\",\n  \"why\": \"previousKeyId equals subjectKeyId\"\n}\n```"
+  }
+ ]
+}

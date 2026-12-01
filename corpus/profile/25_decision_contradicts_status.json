@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-30T09:05:00Z",
+  "evidence": {
+    "anchor": {
+      "at": "2026-11-30T08:59:10Z",
+      "digest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "method": "rfc3161"
+    },
+    "core": {
+      "observedAt": "2026-11-30T08:58:50Z",
+      "status": "valid",
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "expected": "REJECTED_MALFORMED",
+  "keyName": "hmacTest",
+  "note": "载荷里两处自相矛盾的说法，交付出去会被下游各自解读",
+  "receipt": {
+    "payload": {
+      "alg": "HMAC-SHA256",
+      "decidedAt": "2026-11-30T09:00:00Z",
+      "decision": "deny",
+      "issuer": "https://example.invalid/issuer",
+      "keyStatus": {
+        "checkedAt": "2026-11-30T08:59:00Z",
+        "evidenceDigest": "sha256:4fd7d72a8162df98b1fbde00d36997c642b32a583e96526c87d03da88f2e9574",
+        "maxStalenessSeconds": 3600,
+        "resolver": "https://example.invalid/kms/status",
+        "status": "valid"
+      },
+      "receiptId": "rf-2026-11-30-001",
+      "rules": {
+        "ruleDigest": "sha256:5b45ecdd17157cad50389c99fe259fc91370e7a7e96f2f1ed96fbe59c1ed4fcf",
+        "ruleVersion": "rf-4",
+        "skewSeconds": 300
+      },
+      "subjectKeyId": "sha256:9f2c000000000000000000000000000000000000000000000000000000000000"
+    },
+    "schema": "uibc.revocation_freshness/v5",
+    "signature": "04cbfd396bc330d5659b604c7a3db6e5c0b135449d7f3f52bbb828309535183d"
+  }
+}
